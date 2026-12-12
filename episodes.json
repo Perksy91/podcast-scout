@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-12T04:32:14.089Z",
+  "asOf": "2026-12-12T04:32:30.599Z",
   "totalPicks": 15,
   "picks": [
     {
@@ -111,22 +111,6 @@
       "image": "https://files.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/01M87FWM5NZ2S6VFTKTG2GDS1Z/tina_seelig_cover.jpg"
     },
     {
-      "id": "8b2907d5d25962",
-      "showTitle": "The Diary Of A CEO",
-      "title": "The Savings Expert: The AI Financial Meltdown Is Coming! | Michael Cembalest",
-      "lane": "frontier",
-      "badge": "13.5x Outlier (5.5M views)",
-      "why": "13.5x this show's normal YouTube views (5.5M). Are we headed for a market crash that will reshape the global economy? J.P. Morgan Chairman Michael Cembalest reveals his bold economic predictions for the next decade, b",
-      "durationMin": 119,
-      "pubDate": "2026-12-03T06:00:00.000Z",
-      "source": "outlier",
-      "score": 92,
-      "audioUrl": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/1390/claritaspod.com/measure/p.podderapp.com/2544644999/mgln.ai/e/1651/episode.flightcast.com/01M87H5QX3WK0M1TQ5RXJB5502.mp3",
-      "youtubeUrl": "https://www.youtube.com/watch?v=H09zz0PMOIQ",
-      "pocketCastsQuery": "The Diary Of A CEO The Savings Expert: The AI Financial Meltdown",
-      "image": "https://files.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/01M8ATP8SY3SEZ8TP2F7T7DT21/michael_cembalest.ep_cover.jpg"
-    },
-    {
       "id": "c9a02d0fb5bb82",
       "showTitle": "Tetragrammaton with Rick Rubin",
       "title": "Arianna Huffington",
@@ -235,6 +219,22 @@
       "youtubeUrl": "",
       "pocketCastsQuery": "Moonshots with Peter Diamandis The Year of Dario Amodei: TIME's Person of th",
       "image": "https://megaphone-images.spotifycdn.com/podcasts/59d00fac-f586-11f1-a404-bb884274316b/image/bd5851b1d83c97bad188ee7ee0108dce.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
+    },
+    {
+      "id": "1cfc2e6f0ca08a",
+      "showTitle": "The Rest Is Science",
+      "title": "Aphantasia Is Connecting Our Minds",
+      "lane": "frontier",
+      "badge": "Tip of the Spear",
+      "why": "Close your eyes and picture a rainbow sheep. Some people see nothing but blackness. It's called aphantasia: a blind mind's eye, and many people who have it never realised",
+      "durationMin": 67,
+      "pubDate": "2026-11-29T22:00:00.000Z",
+      "source": "favorite",
+      "score": 87,
+      "audioUrl": "https://pdst.fm/e/traffic.megaphone.fm/GLT9366045522.mp3",
+      "youtubeUrl": "",
+      "pocketCastsQuery": "The Rest Is Science Aphantasia Is Connecting Our Minds",
+      "image": "https://megaphone-images.spotifycdn.com/podcasts/0d68e376-bbe6-11f0-9c0a-3f76ef8f3285/image/498e631bcccecf7132fd56401217f29b.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
     }
   ]
 }
