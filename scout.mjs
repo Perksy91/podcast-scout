@@ -33,6 +33,9 @@ const LANE_PATTERNS = {
   mastery: /\b(longevity|sleep|fitness|endurance|human potential|survival|fighter jet|walk|japan|creativity|originality|mastery|learning|focus|energy|metabolic|science|history|civilization|moonshot|education|ai tutor|future of|breakthrough|superintelligence)\b/i,
 };
 
+// Groundbreaking / paradigm-shift signal (not routine interviews or pop culture)
+const GROUNDBREAKING_RE = /\b(breakthrough|paradigm|single-day treatment|eliminated my anxiety|cure|rewire|jhana|power of now|case against reality|consciousness|ibogaine|psychedelic|ayahuasca|psilocybin|metabolic psychiatry|brain energy|superintelligence|ai tutor|post-encryption|longevity|aging|near-death|uap|whistleblower|neuroplasticity|subconscious|eckhart tolle|henry shukman|donald hoffman|alain de botton|phil stutz|jon batiste|kegan gill|jonathan downar|tina seelig|arthur brooks|ellen langer|gabor mate|michael pollan|chris palmer)\b/i;
+
 function classifyLane(text) {
   if (LANE_PATTERNS.consciousness.test(text)) return 'consciousness';
   if (LANE_PATTERNS.relationships.test(text)) return 'relationships';
@@ -226,33 +229,29 @@ async function run() {
         }
       }
 
+      // High bar: skip routine episodes. Must be either a real 2.2x+ YouTube outlier
+      // OR a genuine groundbreaking/paradigm-shift topic on a core show.
+      const isOutlier = Boolean(matchedYt && matchedYt.multiplier >= 2.2);
+      const isGroundbreaking = GROUNDBREAKING_RE.test(blob);
+      if (!isOutlier && !isGroundbreaking) continue;
+
       const lane = classifyLane(blob);
-      let score = 52 + show.weight;
-      let badge = show.weight >= 24 ? 'Core Favorite' : 'Standout Drop';
+      let score = 50 + show.weight;
+      let badge = 'Groundbreaking';
       const whyParts = [];
 
-      if (matchedYt && matchedYt.multiplier >= 1.8) {
-        score += Math.min(20, Math.round(matchedYt.multiplier * 6));
-        badge = `${matchedYt.multiplier}x YouTube Outlier (${formatViews(matchedYt.views)} views)`;
-        whyParts.push(`Getting ${matchedYt.multiplier}x this show's normal YouTube views (${formatViews(matchedYt.views)}).`);
-      } else if (matchedYt && matchedYt.views >= 300_000) {
-        score += 8;
-        whyParts.push(`${formatViews(matchedYt.views)} views on YouTube.`);
+      if (isOutlier) {
+        score += Math.min(24, Math.round(matchedYt.multiplier * 6));
+        badge = `${matchedYt.multiplier}x Outlier (${formatViews(matchedYt.views)} views)`;
+        whyParts.push(`${matchedYt.multiplier}x this show's normal YouTube views (${formatViews(matchedYt.views)}).`);
       }
 
-      if (LANE_PATTERNS.consciousness.test(blob)) {
-        score += 8;
-        whyParts.push('Hits your consciousness & mind-expanding science lane.');
-      } else if (LANE_PATTERNS.relationships.test(blob)) {
-        score += 8;
-        whyParts.push('Hits your relationships & practical inner-work lane.');
-      } else if (LANE_PATTERNS.mastery.test(blob)) {
-        score += 6;
-        whyParts.push('Hits your human capability & big-ideas lane.');
+      if (isGroundbreaking) {
+        score += 12;
       }
 
-      if (ageDays <= 14) score += 5;
-      if (ep.durationSec && ep.durationSec >= 5400) score += 4;
+      if (ageDays <= 14) score += 3;
+      if (ep.durationSec && ep.durationSec >= 5400) score += 3;
 
       const summary = ep.description ? ep.description.slice(0, 170).trim() : '';
       const why = whyParts.length ? `${whyParts[0]} ${summary}` : summary;
@@ -266,7 +265,7 @@ async function run() {
         why: why.trim(),
         durationMin: ep.durationSec ? Math.round(ep.durationSec / 60) : null,
         pubDate: ep.pubDate,
-        source: matchedYt && matchedYt.multiplier >= 1.8 ? 'outlier' : 'favorite',
+        source: isOutlier ? 'outlier' : 'favorite',
         score: Math.min(99, Math.round(score)),
         audioUrl: ep.audioUrl || '',
         youtubeUrl: matchedYt ? `https://www.youtube.com/watch?v=${matchedYt.videoId}` : '',
@@ -280,8 +279,8 @@ async function run() {
 
   const payload = {
     asOf: new Date().toISOString(),
-    totalPicks: picks.length,
-    picks: picks.slice(0, 45),
+    totalPicks: Math.min(15, picks.length),
+    picks: picks.slice(0, 15),
   };
 
   fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2), 'utf8');
