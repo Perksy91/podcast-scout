@@ -1,39 +1,7 @@
 {
-  "asOf": "2026-12-12T04:32:30.599Z",
+  "asOf": "2026-12-12T05:04:08.732Z",
   "totalPicks": 15,
   "picks": [
-    {
-      "id": "36d4cdf0ca4399",
-      "showTitle": "The Tim Ferriss Show",
-      "title": "#892: Jason Fried — The Case Against Planning, Gliding and Not Grinding, 21 Days Without Complaining, and How to Escape the Connoisseur Trap",
-      "lane": "craft",
-      "badge": "2.7x Outlier (48K views)",
-      "why": "2.7x this show's normal YouTube views (48K). Jason Fried (@jasonfried) is the co-founder and CEO of 37signals, the Chicago-based software company behind Basecamp, HEY, and Fizzy. He co-founded the company in 1999 an",
-      "durationMin": 124,
-      "pubDate": "2026-12-03T19:00:00.000Z",
-      "source": "outlier",
-      "score": 99,
-      "audioUrl": "https://rss.art19.com/episodes/23b6e76c-33bc-45d6-b351-602d303429a2.mp3?rss_browser=BAhJIhFQb2RjYXN0UmFkYXIGOgZFVA%3D%3D--44f7ec46e71bd267cd4a06f1d1b56e823e7a8319",
-      "youtubeUrl": "https://www.youtube.com/watch?v=oWYj4wkVgwE",
-      "pocketCastsQuery": "The Tim Ferriss Show #892: Jason Fried — The Case Against Planning",
-      "image": "https://content.production.cdn.art19.com/images/69/10/10/fb/691010fb-625e-4abe-993c-a57228b28dbe/91cb53ae0d5dbb379b9dffecf0a772593891d0d09bbe6d90ee746edbdb79e3ec75584f2ceb8260e9f675a90c05419b9b99842a76905b686f0f51c1a9d3e227ab.jpeg"
-    },
-    {
-      "id": "06429dbdbf23d8",
-      "showTitle": "The Tim Ferriss Show",
-      "title": "#891: Zen Master Henry Shukman on Love and Grief, Jhana 101, Ambition, and Poetry as a Shortcut",
-      "lane": "craft",
-      "badge": "2.4x Outlier (43K views)",
-      "why": "2.4x this show's normal YouTube views (43K). Henry Shukman (@henryshukman) is an authorized Zen master in the Sanbo Zen lineage and an award-winning poet and novelist, the author of One Blade of Grass and Original L",
-      "durationMin": 142,
-      "pubDate": "2026-11-25T23:30:00.000Z",
-      "source": "outlier",
-      "score": 99,
-      "audioUrl": "https://rss.art19.com/episodes/998ca052-7244-44c4-8eb7-5bc635667572.mp3?rss_browser=BAhJIhFQb2RjYXN0UmFkYXIGOgZFVA%3D%3D--44f7ec46e71bd267cd4a06f1d1b56e823e7a8319",
-      "youtubeUrl": "https://www.youtube.com/watch?v=6kCJcDu01K8",
-      "pocketCastsQuery": "The Tim Ferriss Show #891: Zen Master Henry Shukman on Love and Gr",
-      "image": "https://content.production.cdn.art19.com/images/69/10/10/fb/691010fb-625e-4abe-993c-a57228b28dbe/91cb53ae0d5dbb379b9dffecf0a772593891d0d09bbe6d90ee746edbdb79e3ec75584f2ceb8260e9f675a90c05419b9b99842a76905b686f0f51c1a9d3e227ab.jpeg"
-    },
     {
       "id": "19b36a83230190",
       "showTitle": "Huberman Lab",
@@ -65,6 +33,20 @@
       "image": ""
     },
     {
+      "id": "curated-ferriss-batiste",
+      "showTitle": "The Tim Ferriss Show",
+      "title": "#775: Jon Batiste on Originality, Grief, and Seeing Music Differently",
+      "lane": "craft",
+      "badge": "Reddit All-Timer",
+      "why": "A singular musical mind talking about originality, art as communion, and playing an impromptu musical closer that stopped listeners cold.",
+      "durationMin": 118,
+      "pubDate": "2025-02-12T12:00:00.000Z",
+      "source": "buzz",
+      "score": 95,
+      "pocketCastsQuery": "Tim Ferriss Jon Batiste 775",
+      "image": ""
+    },
+    {
       "id": "e785912c801e18",
       "showTitle": "Tetragrammaton with Rick Rubin",
       "title": "Brian Chau",
@@ -93,6 +75,22 @@
       "score": 92,
       "pocketCastsQuery": "Radiolab",
       "image": ""
+    },
+    {
+      "id": "d3aedab8905feb",
+      "showTitle": "The Tim Ferriss Show",
+      "title": "#893: A Single-Day Treatment That Eliminated My Anxiety for ~4 Months — Dr. Jonathan Downar on The Future of Treating (and Possibly Preventing) Depression, Anxiety, and More",
+      "lane": "frontier",
+      "badge": "Tip of the Spear",
+      "why": "Dr. Jonathan Downar is an Adjunct Professor in the Department of Psychiatry and Institute of Medical Science at the University of Toronto. A clinician and scientist in th",
+      "durationMin": 150,
+      "pubDate": "2026-12-10T22:00:00.000Z",
+      "source": "favorite",
+      "score": 92,
+      "audioUrl": "https://rss.art19.com/episodes/7b38c822-8f3c-43d6-be72-088b5406d4a5.mp3?rss_browser=BAhJIhFQb2RjYXN0UmFkYXIGOgZFVA%3D%3D--44f7ec46e71bd267cd4a06f1d1b56e823e7a8319",
+      "youtubeUrl": "",
+      "pocketCastsQuery": "The Tim Ferriss Show #893: A Single-Day Treatment That Eliminated ",
+      "image": "https://content.production.cdn.art19.com/images/69/10/10/fb/691010fb-625e-4abe-993c-a57228b28dbe/91cb53ae0d5dbb379b9dffecf0a772593891d0d09bbe6d90ee746edbdb79e3ec75584f2ceb8260e9f675a90c05419b9b99842a76905b686f0f51c1a9d3e227ab.jpeg"
     },
     {
       "id": "b54f00249f6952",

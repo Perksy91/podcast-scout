@@ -22,6 +22,11 @@ const CORE_FEEDS = [
   { id: 'fall-civ', title: 'Fall of Civilizations Podcast', weight: 26, feedUrl: 'https://anchor.fm/s/101adcf44/podcast/rss' },
   { id: '500-songs', title: 'A History of Rock Music in 500 Songs', weight: 22, feedUrl: 'https://500songs.com/feed/podcast/' },
   { id: 'doac', title: 'The Diary Of A CEO', weight: 10, feedUrl: 'https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn', ytChannelId: 'UCGq-a57w-aPwyi3pW7XLiHw' },
+  // Outside singular-mind shows not in Kyle's current Pocket Casts list
+  { id: 'tyler-cowen', title: 'Conversations with Tyler', weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/137081/destinations/850607.xml' },
+  { id: 'founders', title: 'Founders', weight: 24, outside: true, feedUrl: 'https://feeds.megaphone.fm/DSLLC6297708582' },
+  { id: 'knowledge-project', title: 'The Knowledge Project', weight: 22, outside: true, feedUrl: 'https://feeds.megaphone.fm/FSMI7575968096' },
+  { id: 'mindscape', title: "Sean Carroll's Mindscape", weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/604590/destinations/5264190.xml' },
 ];
 
 // Hard blocklist: NO generic self-help/habits/optimization, NO doomer clickbait, NO ancient-world Rogan,
@@ -202,12 +207,12 @@ async function run() {
       }
 
       const isOutlier = Boolean(matchedYt && matchedYt.multiplier >= 2.2);
-      const isSpear = SPEAR_RE.test(blob) || isRareDropShow;
+      const isSpear = SPEAR_RE.test(blob) || isRareDropShow || Boolean(show.outside);
       if (!isOutlier && !isSpear) continue;
 
       const lane = classifyLane(blob);
       let score = 52 + show.weight;
-      let badge = isRareDropShow ? 'Master of Craft' : 'Tip of the Spear';
+      let badge = show.outside ? 'Outside Gem' : isRareDropShow ? 'Master of Craft' : 'Tip of the Spear';
       const whyParts = [];
 
       if (isOutlier) {

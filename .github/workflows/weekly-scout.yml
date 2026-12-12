@@ -1,0 +1,36 @@
+name: Weekly Podcast Scout
+
+on:
+  schedule:
+    - cron: '0 13 * * 0' # Every Sunday morning (7am CST / 8am CDT)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Podcast Scout
+        run: node scout.mjs
+
+      - name: Commit updated episodes.json if changed
+        run: |
+          git config user.name "podcast-scout-bot"
+          git config user.email "podcast-scout-bot@users.noreply.github.com"
+          git add episodes.json
+          if git diff --cached --quiet; then
+            echo "No changes to episodes.json"
+          else
+            git commit -m "Weekly Podcast Scout refresh"
+            git push
+          fi
