@@ -9,24 +9,24 @@ const OUT_FILE = path.join(__dirname, 'episodes.json');
 
 // Tip-of-the-spear shows from Kyle's OPML: singular minds, creators, frontier science, deep history
 const CORE_FEEDS = [
-  { id: 'tim-ferriss', title: 'The Tim Ferriss Show', weight: 24, feedUrl: 'https://rss.art19.com/tim-ferriss-show', ytChannelId: 'UCznv7Vf9nBdJYvBagFdAHWw' },
-  { id: 'tetragrammaton', title: 'Tetragrammaton with Rick Rubin', weight: 26, feedUrl: 'https://feeds.megaphone.fm/tetragrammaton' },
-  { id: 'rich-roll', title: 'The Rich Roll Podcast', weight: 20, feedUrl: 'https://feeds.megaphone.fm/the-rich-roll-podcast' },
-  { id: 'moonshots', title: 'Moonshots with Peter Diamandis', weight: 22, feedUrl: 'https://feeds.megaphone.fm/DVVTS2890392624', ytChannelId: 'UCvJJ_dzjViJCoLf5uKUTwoA' },
-  { id: 'rogan', title: 'The Joe Rogan Experience', weight: 14, feedUrl: 'https://feeds.megaphone.fm/GLT1412515089', ytChannelId: 'UCzQUP1qoWDoEbmsQxvdjxgQ' },
-  { id: 'huberman', title: 'Huberman Lab', weight: 14, feedUrl: 'https://feeds.megaphone.fm/hubermanlab', ytChannelId: 'UC2D2CMWXMOVWx7giW1n3LIg' },
-  { id: 'game-designer', title: 'Think Like A Game Designer', weight: 22, feedUrl: 'https://api.substack.com/feed/podcast/1945614/s/82824.rss' },
-  { id: 'rest-is-science', title: 'The Rest Is Science', weight: 22, feedUrl: 'https://feeds.megaphone.fm/GLT6907573392' },
-  { id: 'big-brains', title: 'Big Brains', weight: 20, feedUrl: 'https://feeds.simplecast.com/4FF7CAnQ' },
-  { id: 'hardcore-history', title: "Dan Carlin's Hardcore History", weight: 26, feedUrl: 'https://feeds.feedburner.com/dancarlin/history?format=xml' },
-  { id: 'fall-civ', title: 'Fall of Civilizations Podcast', weight: 26, feedUrl: 'https://anchor.fm/s/101adcf44/podcast/rss' },
-  { id: '500-songs', title: 'A History of Rock Music in 500 Songs', weight: 22, feedUrl: 'https://500songs.com/feed/podcast/' },
-  { id: 'doac', title: 'The Diary Of A CEO', weight: 10, feedUrl: 'https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn', ytChannelId: 'UCGq-a57w-aPwyi3pW7XLiHw' },
+  { id: 'tim-ferriss', title: 'The Tim Ferriss Show', weight: 24, feedUrl: 'https://rss.art19.com/tim-ferriss-show', pcUuid: '046f9e00-a81a-0131-c656-723c91aeae46', ytChannelId: 'UCznv7Vf9nBdJYvBagFdAHWw' },
+  { id: 'tetragrammaton', title: 'Tetragrammaton with Rick Rubin', weight: 26, feedUrl: 'https://feeds.megaphone.fm/tetragrammaton', pcUuid: 'ad6a6840-8f1b-013b-f30a-0acc26574db2' },
+  { id: 'rich-roll', title: 'The Rich Roll Podcast', weight: 20, feedUrl: 'https://feeds.megaphone.fm/the-rich-roll-podcast', pcUuid: 'cf71a310-1cbf-0130-c1d4-723c91aeae46' },
+  { id: 'moonshots', title: 'Moonshots with Peter Diamandis', weight: 22, feedUrl: 'https://feeds.megaphone.fm/DVVTS2890392624', pcUuid: '82a3e000-26f8-013b-ef5a-0acc26574db2', ytChannelId: 'UCvJJ_dzjViJCoLf5uKUTwoA' },
+  { id: 'rogan', title: 'The Joe Rogan Experience', weight: 14, feedUrl: 'https://feeds.megaphone.fm/GLT1412515089', pcUuid: '873e7420-042d-012e-f9a4-00163e1b201c', ytChannelId: 'UCzQUP1qoWDoEbmsQxvdjxgQ' },
+  { id: 'huberman', title: 'Huberman Lab', weight: 14, feedUrl: 'https://feeds.megaphone.fm/hubermanlab', pcUuid: '395bad80-26fe-0139-32ce-0acc26574db2', ytChannelId: 'UC2D2CMWXMOVWx7giW1n3LIg' },
+  { id: 'game-designer', title: 'Think Like A Game Designer', weight: 22, feedUrl: 'https://api.substack.com/feed/podcast/1945614/s/82824.rss', pcUuid: '2f915160-018b-0137-f265-1d245fc5f9cf' },
+  { id: 'rest-is-science', title: 'The Rest Is Science', weight: 22, feedUrl: 'https://feeds.megaphone.fm/GLT6907573392', pcUuid: '5fd6d830-a697-013e-5600-025671e558a9' },
+  { id: 'big-brains', title: 'Big Brains', weight: 20, feedUrl: 'https://feeds.simplecast.com/4FF7CAnQ', pcUuid: '53e97960-1e4d-0136-c266-7d73a919276a' },
+  { id: 'hardcore-history', title: "Dan Carlin's Hardcore History", weight: 26, feedUrl: 'https://feeds.feedburner.com/dancarlin/history?format=xml', pcUuid: '3ec78c50-0d62-012e-fb9c-00163e1b201c' },
+  { id: 'fall-civ', title: 'Fall of Civilizations Podcast', weight: 26, feedUrl: 'https://anchor.fm/s/101adcf44/podcast/rss', pcUuid: '6b9669b0-ffd3-0136-324e-08b04944ede4' },
+  { id: '500-songs', title: 'A History of Rock Music in 500 Songs', weight: 22, feedUrl: 'https://500songs.com/feed/podcast/', pcUuid: 'afe3b050-a3d2-0136-7b93-27f978dac4db' },
+  { id: 'doac', title: 'The Diary Of A CEO', weight: 10, feedUrl: 'https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn', pcUuid: '25cff630-8e89-0135-9038-63f4b61a9224', ytChannelId: 'UCGq-a57w-aPwyi3pW7XLiHw' },
   // Outside singular-mind shows not in Kyle's current Pocket Casts list
-  { id: 'tyler-cowen', title: 'Conversations with Tyler', weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/137081/destinations/850607.xml' },
-  { id: 'founders', title: 'Founders', weight: 24, outside: true, feedUrl: 'https://feeds.megaphone.fm/DSLLC6297708582' },
-  { id: 'knowledge-project', title: 'The Knowledge Project', weight: 22, outside: true, feedUrl: 'https://feeds.megaphone.fm/FSMI7575968096' },
-  { id: 'mindscape', title: "Sean Carroll's Mindscape", weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/604590/destinations/5264190.xml' },
+  { id: 'tyler-cowen', title: 'Conversations with Tyler', weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/137081/destinations/850607.xml', pcUuid: '359848b0-c0fe-0132-381c-0b39892d38e0' },
+  { id: 'founders', title: 'Founders', weight: 24, outside: true, feedUrl: 'https://feeds.megaphone.fm/DSLLC6297708582', pcUuid: 'ae4a9160-7d9b-0134-9030-3327a14bcdba' },
+  { id: 'knowledge-project', title: 'The Knowledge Project', weight: 22, outside: true, feedUrl: 'https://feeds.megaphone.fm/FSMI7575968096', pcUuid: '693ab9f0-d0f0-0132-0356-059c869cc4eb' },
+  { id: 'mindscape', title: "Sean Carroll's Mindscape", weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/604590/destinations/5264190.xml', pcUuid: 'effb1f10-6067-0136-4e65-69745d675bc7' },
 ];
 
 // Hard blocklist: NO generic self-help/habits/optimization, NO doomer clickbait, NO ancient-world Rogan,
@@ -105,12 +105,112 @@ function formatViews(v) {
   return String(v);
 }
 
+function normAudio(url = '') {
+  return String(url)
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .split('?')[0]
+    .toLowerCase();
+}
+
+function normTitle(str = '') {
+  return String(str)
+    .toLowerCase()
+    .replace(/[\u2010-\u2015-]+/g, ' ')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function fetchPocketCastsShow(show) {
+  let pcUuid = show.pcUuid || '';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    if (!pcUuid && show.feedUrl) {
+      const addRes = await fetch('https://refresh.pocketcasts.com/author/add_feed_url', {
+        method: 'POST',
+        signal: controller.signal,
+        headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
+        body: JSON.stringify({ url: show.feedUrl, public_option: 'yes' }),
+      });
+      if (addRes.ok) {
+        const addData = await addRes.json();
+        pcUuid = addData?.result?.podcast?.uuid || '';
+      }
+    }
+    if (!pcUuid) return { pcUuid: '', episodes: [] };
+
+    const res = await fetch(`https://podcast-api.pocketcasts.com/podcast/full/${pcUuid}`, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+    });
+    if (!res.ok) return { pcUuid, episodes: [] };
+    const data = await res.json();
+    return { pcUuid, episodes: data?.podcast?.episodes || [] };
+  } catch {
+    return { pcUuid, episodes: [] };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function matchPocketCastsEpisode(ep, pcEpisodes = []) {
+  if (!pcEpisodes.length) return null;
+
+  // 1. Exact audio URL match (ignoring http/https and query params)
+  const targetAudio = normAudio(ep.audioUrl);
+  if (targetAudio) {
+    const byAudio = pcEpisodes.find((pe) => normAudio(pe.url) === targetAudio);
+    if (byAudio) return byAudio;
+  }
+
+  // 2. Exact normalized title match
+  const targetTitle = normTitle(ep.title);
+  if (targetTitle) {
+    const byTitle = pcEpisodes.find((pe) => normTitle(pe.title) === targetTitle);
+    if (byTitle) return byTitle;
+  }
+
+  // 3. Strong token overlap (>=0.65 within 5 days, or >=0.80 anytime)
+  const epToks = cleanTokens(ep.title);
+  if (!epToks.length) return null;
+  const epTokSet = new Set(epToks);
+  const epTime = ep.pubDate ? Date.parse(ep.pubDate) : NaN;
+  const FIVE_DAYS_MS = 5 * 86400 * 1000;
+
+  let best = null;
+  let bestScore = 0;
+  for (const pe of pcEpisodes) {
+    const peToks = cleanTokens(pe.title || '');
+    if (!peToks.length) continue;
+    let overlap = 0;
+    for (const t of peToks) {
+      if (epTokSet.has(t)) overlap++;
+    }
+    const minLen = Math.min(epTokSet.size, new Set(peToks).size);
+    if (!minLen) continue;
+    const ratio = overlap / minLen;
+
+    const peTime = pe.published ? Date.parse(pe.published) : NaN;
+    const nearDate = Number.isFinite(epTime) && Number.isFinite(peTime) && Math.abs(epTime - peTime) <= FIVE_DAYS_MS;
+
+    if ((ratio >= 0.65 && nearDate) || ratio >= 0.8) {
+      if (ratio > bestScore) {
+        bestScore = ratio;
+        best = pe;
+      }
+    }
+  }
+  return best;
+}
+
 // Curated Tip-of-the-Spear All-Timers & Science/Craft Award Winners (zero self-help, zero drama)
 const CURATED_STANDOUTS = [
   {
     id: 'curated-sam-alain',
     showTitle: 'Making Sense with Sam Harris',
-    title: "What's Missing From Modern Life? (with Alain de Botton)",
+    title: '#483: The Knots We Tie Ourselves Into (with Alain de Botton)',
     lane: 'craft',
     badge: 'Word-of-Mouth Rave',
     why: 'Philosopher and writer Alain de Botton looking at modern secular life from a totally different angle: why beauty, architecture, and ritual matter to existence.',
@@ -118,6 +218,8 @@ const CURATED_STANDOUTS = [
     pubDate: '2025-10-15T12:00:00.000Z',
     source: 'buzz',
     score: 96,
+    pocketCastsUrl: 'https://pca.st/episode/74faf5fc-a278-434f-a1f4-71617385aecc',
+    pocketCastsScope: 'episode',
     pocketCastsQuery: 'Making Sense Sam Harris Alain de Botton',
     image: '',
   },
@@ -132,6 +234,8 @@ const CURATED_STANDOUTS = [
     pubDate: '2025-02-12T12:00:00.000Z',
     source: 'buzz',
     score: 95,
+    pocketCastsUrl: 'https://pca.st/episode/97484a91-4f41-44e5-b64a-43bcae1d15bf',
+    pocketCastsScope: 'episode',
     pocketCastsQuery: 'Tim Ferriss Jon Batiste 775',
     image: '',
   },
@@ -146,6 +250,8 @@ const CURATED_STANDOUTS = [
     pubDate: '2026-03-20T12:00:00.000Z',
     source: 'award',
     score: 92,
+    pocketCastsUrl: 'https://pca.st/podcast/f5b97290-0422-012e-f9a0-00163e1b201c',
+    pocketCastsScope: 'podcast',
     pocketCastsQuery: 'Radiolab',
     image: '',
   },
@@ -160,19 +266,23 @@ const CURATED_STANDOUTS = [
     pubDate: '2025-04-01T12:00:00.000Z',
     source: 'award',
     score: 88,
+    pocketCastsUrl: 'https://pca.st/podcast/7a6865f0-6909-0137-f267-1d245fc5f9cf',
+    pocketCastsScope: 'podcast',
     pocketCastsQuery: 'Overheard at National Geographic',
     image: '',
   },
 ];
 
 async function run() {
-  console.log('Scouting tip-of-the-spear RSS feeds + YouTube outliers...');
-  const [feedResults, ytResults] = await Promise.all([
+  console.log('Scouting tip-of-the-spear RSS feeds + YouTube outliers + Pocket Casts UUIDs...');
+  const [feedResults, ytResults, pcResults] = await Promise.all([
     Promise.all(CORE_FEEDS.map((s) => fetchFeed(s, 15000).then((r) => ({ show: s, res: r })))),
     Promise.all(CORE_FEEDS.map((s) => fetchYouTubeOutliers(s.ytChannelId).then((vids) => [s.id, vids]))),
+    Promise.all(CORE_FEEDS.map((s) => fetchPocketCastsShow(s).then((pc) => [s.id, pc]))),
   ]);
 
   const ytByShow = new Map(ytResults);
+  const pcByShow = new Map(pcResults);
   const picks = [...CURATED_STANDOUTS];
   const now = Date.now();
   const DAY_MS = 86400 * 1000;
@@ -183,7 +293,8 @@ async function run() {
       continue;
     }
     const ytVids = ytByShow.get(show.id) || [];
-    console.log(`  [ok] ${show.title}: ${res.episodes.length} eps, ${ytVids.length} YT videos`);
+    const pcInfo = pcByShow.get(show.id) || { pcUuid: show.pcUuid || '', episodes: [] };
+    console.log(`  [ok] ${show.title}: ${res.episodes.length} eps, ${ytVids.length} YT, ${pcInfo.episodes.length} PC`);
 
     for (const ep of res.episodes) {
       const blob = `${ep.title} ${ep.description || ''}`;
@@ -228,6 +339,14 @@ async function run() {
       const summary = ep.description ? ep.description.slice(0, 170).trim() : '';
       const why = whyParts.length ? `${whyParts[0]} ${summary}` : summary;
 
+      const matchedPc = matchPocketCastsEpisode(ep, pcInfo.episodes);
+      const pocketCastsUrl = matchedPc
+        ? `https://pca.st/episode/${matchedPc.uuid}`
+        : pcInfo.pcUuid
+          ? `https://pca.st/podcast/${pcInfo.pcUuid}`
+          : '';
+      const pocketCastsScope = matchedPc ? 'episode' : 'podcast';
+
       picks.push({
         id: ep.id,
         showTitle: show.title,
@@ -241,6 +360,8 @@ async function run() {
         score: Math.min(99, Math.round(score)),
         audioUrl: ep.audioUrl || '',
         youtubeUrl: matchedYt ? `https://www.youtube.com/watch?v=${matchedYt.videoId}` : '',
+        pocketCastsUrl,
+        pocketCastsScope,
         pocketCastsQuery: `${show.title} ${ep.title.slice(0, 45)}`,
         image: ep.image || res.channelImage || '',
       });

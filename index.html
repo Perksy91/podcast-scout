@@ -381,8 +381,13 @@
       return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
 
-    function pcUrl(q) {
-      return `https://pocketcasts.com/podcasts?q=${encodeURIComponent(q)}`;
+    const isMobileOrStandalone =
+      /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    function pcUrl(p) {
+      return p.pocketCastsUrl || '';
     }
 
     function saveLocal() {
@@ -436,6 +441,9 @@
             const isSaved = state.saved.has(p.id);
             const isHeard = state.heard.has(p.id);
             const badgeCls = p.source === 'outlier' ? 'badge outlier' : p.source === 'award' || p.source === 'buzz' ? 'badge award' : 'badge';
+            const pcHref = pcUrl(p);
+            const pcAttrs = isMobileOrStandalone ? '' : ' target="_blank" rel="noopener"';
+            const pcLabel = p.pocketCastsScope === 'podcast' ? 'Open Show in Pocket Casts' : 'Open in Pocket Casts';
             return `
               <article class="card">
                 <div class="card-top">
@@ -451,7 +459,11 @@
                 </div>
                 <p class="why">${esc(p.why)}</p>
                 <div class="actions">
-                  <a class="btn btn-primary" href="${pcUrl(p.pocketCastsQuery || p.title)}" target="_blank" rel="noopener">Open in Pocket Casts</a>
+                  ${
+                    pcHref
+                      ? `<a class="btn btn-primary" href="${esc(pcHref)}"${pcAttrs}>${pcLabel}</a>`
+                      : `<span class="btn btn-primary" style="opacity:0.5;pointer-events:none;">Link Unavailable</span>`
+                  }
                   ${
                     p.youtubeUrl
                       ? `<a class="btn" href="${esc(p.youtubeUrl)}" target="_blank" rel="noopener">Watch on YouTube</a>`
@@ -521,7 +533,7 @@
       render();
     };
 
-    fetch('./episodes.json')
+    fetch('./episodes.json', { cache: 'no-cache' })
       .then((r) => r.json())
       .then((data) => {
         state.picks = data.picks || [];
