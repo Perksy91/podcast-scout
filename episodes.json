@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-13T19:35:40.755Z",
+  "asOf": "2026-12-14T04:03:33.393Z",
   "totalPicks": 15,
   "picks": [
     {
@@ -25,8 +25,8 @@
       "showTitle": "The Tim Ferriss Show",
       "title": "#891: Zen Master Henry Shukman on Love and Grief, Jhana 101, Ambition, and Poetry as a Shortcut",
       "lane": "craft",
-      "badge": "2.9x Outlier (43K views)",
-      "why": "2.9x this show's normal YouTube views (43K). Henry Shukman (@henryshukman) is an authorized Zen master in the Sanbo Zen lineage and an award-winning poet and novelist, the author of One Blade of Grass and Original L",
+      "badge": "2.9x Outlier (44K views)",
+      "why": "2.9x this show's normal YouTube views (44K). Henry Shukman (@henryshukman) is an authorized Zen master in the Sanbo Zen lineage and an award-winning poet and novelist, the author of One Blade of Grass and Original L",
       "durationMin": 142,
       "pubDate": "2026-11-25T23:30:00.000Z",
       "source": "outlier",
@@ -43,8 +43,8 @@
       "showTitle": "Huberman Lab",
       "title": "Access the Power of Now to Experience Life More Fully | Eckhart Tolle",
       "lane": "craft",
-      "badge": "9x Outlier (1.2M views)",
-      "why": "9x this show's normal YouTube views (1.2M). Eckhart Tolle is a world-revered spiritual teacher and author known for sharing practical tools that allow people to experience life more richly. We discuss, and Eckhart",
+      "badge": "8.6x Outlier (1.2M views)",
+      "why": "8.6x this show's normal YouTube views (1.2M). Eckhart Tolle is a world-revered spiritual teacher and author known for sharing practical tools that allow people to experience life more richly. We discuss, and Eckhart",
       "durationMin": 126,
       "pubDate": "2026-11-23T09:00:00.000Z",
       "source": "outlier",
@@ -109,10 +109,10 @@
     {
       "id": "b54f00249f6952",
       "showTitle": "The Diary Of A CEO",
-      "title": "Can You Actually Control Your Luck? The Neuroscientist Who Says Yes | Dr. Tina Seelig",
+      "title": "How to Make Your Own Luck: Stanford's Tina Seelig on Love, Work and Life",
       "lane": "frontier",
-      "badge": "7.1x Outlier (2.9M views)",
-      "why": "7.1x this show's normal YouTube views (2.9M). Is luck just random chance, or is there a science that allows you to engineer life changing opportunities on demand? Stanford neuroscientist Dr. Tina Seelig reveals how t",
+      "badge": "7.2x Outlier (3.0M views)",
+      "why": "7.2x this show's normal YouTube views (3.0M). Is luck just random chance, or is there a science that allows you to engineer life changing opportunities on demand? Stanford neuroscientist Dr. Tina Seelig reveals how t",
       "durationMin": 109,
       "pubDate": "2026-12-07T06:00:00.000Z",
       "source": "outlier",
@@ -121,7 +121,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=9UfsMYCzwuQ",
       "pocketCastsUrl": "https://pca.st/episode/bb412e99-35e7-48ba-892d-61dc67bd8183",
       "pocketCastsScope": "episode",
-      "pocketCastsQuery": "The Diary Of A CEO Can You Actually Control Your Luck? The Neuro",
+      "pocketCastsQuery": "The Diary Of A CEO How to Make Your Own Luck: Stanford's Tina Se",
       "image": "https://files.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/01M87FWM5NZ2S6VFTKTG2GDS1Z/tina_seelig_cover.jpg"
     },
     {
@@ -129,8 +129,8 @@
       "showTitle": "The Diary Of A CEO",
       "title": "AI Bubble: JPMorgan's Michael Cembalest on the Risk of a Market Crash",
       "lane": "frontier",
-      "badge": "13.9x Outlier (5.7M views)",
-      "why": "13.9x this show's normal YouTube views (5.7M). Are we headed for a market crash that will reshape the global economy? J.P. Morgan Chairman Michael Cembalest reveals his bold economic predictions for the next decade, b",
+      "badge": "14x Outlier (5.8M views)",
+      "why": "14x this show's normal YouTube views (5.8M). Are we headed for a market crash that will reshape the global economy? J.P. Morgan Chairman Michael Cembalest reveals his bold economic predictions for the next decade, b",
       "durationMin": 119,
       "pubDate": "2026-12-03T06:00:00.000Z",
       "source": "outlier",
