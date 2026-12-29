@@ -13,10 +13,10 @@
   <title>Podcast Scout</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --card: #131722;
-      --card-2: #1b2130;
-      --border: #252e42;
+      --bg: #0a0c10;
+      --card: #121620;
+      --card-2: #191f2e;
+      --border: #232c3f;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --amber: #f59e0b;
@@ -41,26 +41,27 @@
     }
 
     .app {
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
-      padding: 16px 15px 24px;
+      padding: 16px 15px 28px;
     }
 
     header {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .title-wrap h1 {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.03em;
       margin: 0;
     }
 
-    .as-of {
+    .subtitle {
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
@@ -68,21 +69,22 @@
 
     .seg {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 4px;
       background: var(--card);
       padding: 3px;
       border-radius: 12px;
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .seg button {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 8px 6px;
+      padding: 8px 14px;
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
@@ -93,23 +95,194 @@
       color: var(--text);
     }
 
-    .search-wrap {
-      margin-bottom: 10px;
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 9px;
     }
 
-    .search-input {
-      width: 100%;
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 14px;
-      padding: 10px 13px;
-      border-radius: 12px;
-      outline: none;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 16px;
     }
 
-    .search-input:focus {
-      border-color: var(--blue);
+    .hero-card {
+      background: linear-gradient(180deg, #161d2b 0%, #121620 100%);
+      border-color: #2c3852;
+    }
+
+    .idea-card {
+      background: #0f151e;
+      border-color: #22353f;
+    }
+
+    .card-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .art {
+      width: 60px;
+      height: 60px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: var(--card-2);
+      flex-shrink: 0;
+    }
+
+    .meta { flex: 1; min-width: 0; }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .badge.outlier { background: var(--coral-bg); color: var(--coral); }
+    .badge.bang, .badge.connect { background: var(--emerald-bg); color: var(--emerald); }
+    .badge.heard-tag { background: var(--blue-bg); color: var(--blue); }
+
+    .show-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .ep-title {
+      font-size: 17px;
+      font-weight: 780;
+      margin: 2px 0 4px;
+      line-height: 1.26;
+      letter-spacing: -0.015em;
+    }
+
+    .ep-info { font-size: 12px; color: var(--muted); }
+
+    .hook {
+      margin: 0;
+      font-size: 14.5px;
+      color: #e2e8f0;
+      line-height: 1.46;
+    }
+
+    .idea-main {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .idea-exp {
+      margin: 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    .btn-emerald {
+      flex: 1;
+      background: var(--emerald-bg);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--emerald);
+    }
+
+    .btn-quiet {
+      flex: 1;
+      padding: 8px 9px;
+      font-size: 12px;
+      color: var(--muted);
+      background: transparent;
+      border-color: #1f2738;
+    }
+
+    .btn-quiet.saved {
+      background: var(--emerald-bg);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--emerald);
+    }
+
+    .sub-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .browse-toggle {
+      width: 100%;
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px 0 12px;
     }
 
     .filter-strip {
@@ -140,162 +313,22 @@
       color: var(--amber);
     }
 
-    .chip.len.active {
-      background: var(--blue-bg);
-      border-color: rgba(96, 165, 250, 0.5);
-      color: var(--blue);
-    }
-
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 8px;
-    }
-
-    .card {
+    .search-input {
+      width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .card-top {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .art {
-      width: 62px;
-      height: 62px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: var(--card-2);
-      flex-shrink: 0;
-    }
-
-    .meta { flex: 1; min-width: 0; }
-
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 5px;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 99px;
-      background: var(--amber-bg);
-      color: var(--amber);
-    }
-
-    .badge.outlier {
-      background: var(--coral-bg);
-      color: var(--coral);
-    }
-
-    .badge.award, .badge.connect {
-      background: var(--emerald-bg);
-      color: var(--emerald);
-    }
-
-    .badge.heard-tag {
-      background: var(--blue-bg);
-      color: var(--blue);
-    }
-
-    .show-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--blue);
-    }
-
-    .ep-title {
-      font-size: 16px;
-      font-weight: 750;
-      margin: 2px 0 4px;
-      line-height: 1.28;
-      letter-spacing: -0.01em;
-    }
-
-    .ep-info {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .why {
-      margin: 0;
-      font-size: 13.5px;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .actions-secondary {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
       color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
+      font-size: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      outline: none;
+      margin-bottom: 10px;
     }
-
-    .btn-primary {
-      background: #2563eb;
-      border-color: #3b82f6;
-      color: #fff;
-    }
-
-    .btn-saved {
-      background: var(--emerald-bg);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: var(--emerald);
-    }
-
-    .btn-sub {
-      flex: 1;
-      min-width: 78px;
-      padding: 8px 10px;
-      font-size: 12px;
-      color: var(--muted);
-      background: transparent;
-    }
-
-    .btn-card {
-      background: var(--emerald-bg);
-      border-color: rgba(52, 211, 153, 0.4);
-      color: var(--emerald);
-    }
+    .search-input:focus { border-color: var(--blue); }
 
     .takeaways-box {
-      background: #0f141f;
-      border: 1px solid #263349;
+      background: #0b1019;
+      border: 1px solid #243046;
       border-radius: 14px;
       padding: 14px;
       display: flex;
@@ -316,7 +349,7 @@
       padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       font-size: 13.5px;
       color: #e2e8f0;
       line-height: 1.42;
@@ -351,12 +384,6 @@
       border-radius: 6px;
     }
 
-    .note-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
     .note-label-row {
       display: flex;
       justify-content: space-between;
@@ -364,6 +391,7 @@
       font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
+      margin-bottom: 4px;
     }
 
     .note-saved {
@@ -372,7 +400,6 @@
       opacity: 0;
       transition: opacity 0.2s;
     }
-
     .note-saved.show { opacity: 1; }
 
     .note-input {
@@ -389,27 +416,33 @@
       padding: 8px 10px;
       outline: none;
     }
+    .note-input:focus { border-color: var(--emerald); }
 
-    .note-input:focus {
-      border-color: var(--emerald);
-    }
-
-    .more-wrap {
-      margin-top: 16px;
+    .backup-bar {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
       display: flex;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .more-wrap .btn { flex: 1; padding: 12px; }
+    .backup-note {
+      width: 100%;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 0 2px;
+    }
 
     .empty {
       background: var(--card);
       border: 1px dashed var(--border);
       border-radius: 16px;
-      padding: 32px 18px;
+      padding: 28px 18px;
       text-align: center;
       color: var(--muted);
       font-size: 14px;
+      margin-bottom: 14px;
     }
 
     .toast {
@@ -436,45 +469,33 @@
     <header>
       <div class="title-wrap">
         <h1>Podcast Scout</h1>
-        <div id="asOf" class="as-of">Mind-expanding picks</div>
+        <div id="asOf" class="subtitle">1 walk · 1 mind · 1 idea</div>
       </div>
       <div class="seg">
-        <button id="tabPicks" class="active">Picks</button>
-        <button id="tabSaved">Saved <span id="savedCount">0</span></button>
-        <button id="tabHeard">Heard</button>
-        <button id="tabCards">Cards <span id="cardsCount">0</span></button>
+        <button id="tabWalk" class="active">Walk</button>
+        <button id="tabLib">Library <span id="libCount">0</span></button>
       </div>
     </header>
 
-    <div id="filtersWrap">
-      <div class="filter-strip" id="laneStrip">
-        <button class="chip active" data-lane="all">All Biggies</button>
-        <button class="chip" data-lane="outside">Outside Bubble</button>
-        <button class="chip" data-lane="connect">Connect &amp; Communicate</button>
-        <button class="chip" data-lane="outlier">Outliers (1.7x+)</button>
-        <button class="chip" data-lane="craft">Masters &amp; Creators</button>
-        <button class="chip" data-lane="frontier">Frontier &amp; Reality</button>
-        <button class="chip" data-lane="stories">Wild Stories</button>
-        <button class="chip" data-lane="award">Awards &amp; Raves</button>
+    <main id="walkView"></main>
+
+    <main id="libView" class="hidden">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search cards, episodes, takeaways, or your notes..." />
+      <div class="filter-strip" id="libFilterStrip">
+        <button class="chip active" data-lf="all">All</button>
+        <button class="chip" data-lf="cards">Bang Cards</button>
+        <button class="chip" data-lf="heard">Heard</button>
+        <button class="chip" data-lf="saved">Saved</button>
       </div>
-      <div class="filter-strip" id="lenStrip">
-        <button class="chip len active" data-len="all">Any Length</button>
-        <button class="chip len" data-len="short">Under 1h</button>
-        <button class="chip len" data-len="mid">1 to 2h</button>
-        <button class="chip len" data-len="long">2h+ Deep Dive</button>
+      <div id="libCards"></div>
+      <div class="backup-bar">
+        <p class="backup-note">Notes stay on this phone unless backed up. Download or copy anytime.</p>
+        <button class="btn btn-quiet" id="btnDlBackup">Download Backup</button>
+        <button class="btn btn-quiet" id="btnCopyBackup">Copy Backup</button>
+        <button class="btn btn-quiet" id="btnRestore">Restore</button>
+        <input id="restoreFile" type="file" accept=".json,application/json" class="hidden" />
       </div>
-    </div>
-
-    <div id="searchWrap" class="search-wrap hidden">
-      <input id="searchInput" class="search-input" type="search" placeholder="Search titles, shows, takeaways, or your notes..." />
-    </div>
-
-    <div id="cards" class="cards"></div>
-
-    <div id="moreWrap" class="more-wrap hidden">
-      <button id="showMoreBtn" class="btn">Show 3 More</button>
-      <button id="resetSnoozeBtn" class="btn hidden">Reset Not Today</button>
-    </div>
+    </main>
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -482,8 +503,14 @@
   <script>
     const LS_SAVED = 'podscout_saved_v1';
     const LS_HEARD = 'podscout_heard_v1';
-    const LS_ARCHIVE = 'podscout_archive_v1';
+    const LS_ARCHIVE = 'podscout_archive_v2';
+    const LS_ARCHIVE_LEGACY = 'podscout_archive_v1';
     const LS_NOTES = 'podscout_notes_v1';
+    const LS_SNOOZED = 'podscout_snoozed_v1';
+    const LS_RESURFACE = 'podscout_resurface_v1';
+
+    const DAY_MS = 86400000;
+    const SNOOZE_MS = DAY_MS;
 
     function loadJson(key, fallback) {
       try {
@@ -494,22 +521,36 @@
       }
     }
 
+    function pruneSnoozed(map) {
+      const now = Date.now();
+      const out = {};
+      for (const [id, ts] of Object.entries(map || {})) {
+        if (typeof ts === 'number' && ts > now) out[id] = ts;
+      }
+      return out;
+    }
+
+    // Merge legacy archive_v1 once if archive_v2 is empty
+    const initialArchive = loadJson(LS_ARCHIVE, null) || loadJson(LS_ARCHIVE_LEGACY, {});
+
     const state = {
       picks: [],
       bangCards: [],
       asOf: null,
-      tab: 'picks',
-      lane: 'all',
-      len: 'all',
+      tab: 'walk',
+      libFilter: 'all',
+      browseOpen: false,
+      browseFilter: 'all',
       search: '',
-      limit: 3,
-      snoozed: new Set(),
+      ideaOffset: 0,
       openDrawers: new Set(),
       closedInCards: new Set(),
       saved: new Set(loadJson(LS_SAVED, [])),
       heard: new Set(loadJson(LS_HEARD, [])),
-      archive: loadJson(LS_ARCHIVE, {}),
+      archive: initialArchive || {},
       notes: loadJson(LS_NOTES, {}),
+      snoozed: pruneSnoozed(loadJson(LS_SNOOZED, {})),
+      resurface: loadJson(LS_RESURFACE, {}),
     };
 
     const $ = (id) => document.getElementById(id);
@@ -519,7 +560,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      toast._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     function esc(s = '') {
@@ -544,80 +585,79 @@
       window.matchMedia('(display-mode: standalone)').matches ||
       window.navigator.standalone === true;
 
-    function pcUrl(p) {
-      return p.pocketCastsUrl || '';
-    }
+    const FALLBACK_ART = 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#191f2e"/><circle cx="32" cy="32" r="14" fill="#34d399"/></svg>'
+    );
 
     function saveLocal() {
       localStorage.setItem(LS_SAVED, JSON.stringify([...state.saved]));
       localStorage.setItem(LS_HEARD, JSON.stringify([...state.heard]));
       localStorage.setItem(LS_ARCHIVE, JSON.stringify(state.archive));
       localStorage.setItem(LS_NOTES, JSON.stringify(state.notes));
+      localStorage.setItem(LS_SNOOZED, JSON.stringify(state.snoozed));
+      localStorage.setItem(LS_RESURFACE, JSON.stringify(state.resurface));
     }
 
-    function archiveEpisode(ep) {
-      if (!ep || !ep.id) return;
-      state.archive[ep.id] = {
-        id: ep.id,
-        showTitle: ep.showTitle || '',
-        title: ep.title || '',
-        lane: ep.lane || '',
-        badge: ep.badge || '',
-        why: ep.why || '',
-        durationMin: ep.durationMin || null,
-        pubDate: ep.pubDate || '',
-        source: ep.source || '',
-        youtubeUrl: ep.youtubeUrl || '',
-        pocketCastsUrl: ep.pocketCastsUrl || '',
-        pocketCastsScope: ep.pocketCastsScope || 'episode',
-        image: ep.image || '',
-      };
-    }
-
-    function matchBangCard(ep) {
+    // Strict exact Bang Card matching only (ID, Pocket Casts URL, or YouTube URL)
+    function findExactBangCard(ep) {
       if (!ep) return null;
-      const byId = state.bangCards.find((c) => c.id === ep.id);
-      if (byId) return byId;
-      const hay = `${ep.showTitle || ''} ${ep.title || ''}`;
-      for (const c of state.bangCards) {
-        if (!c.match) continue;
-        try {
-          if (new RegExp(c.match, 'i').test(hay)) return c;
-        } catch {}
-      }
-      return null;
+      return state.bangCards.find((c) => {
+        if (c.id && ep.id && c.id === ep.id) return true;
+        if (c.pocketCastsUrl && ep.pocketCastsUrl && c.pocketCastsUrl === ep.pocketCastsUrl) return true;
+        if (c.youtubeUrl && ep.youtubeUrl && c.youtubeUrl === ep.youtubeUrl) return true;
+        return false;
+      }) || null;
     }
 
     function enrichEpisode(ep) {
-      const card = matchBangCard(ep);
+      const card = findExactBangCard(ep);
       if (!card) return ep;
       return {
         ...ep,
-        takeaways: ep.takeaways && ep.takeaways.length ? ep.takeaways : card.takeaways || [],
-        clips: ep.clips && ep.clips.length ? ep.clips : card.clips || [],
+        oneIdea: ep.oneIdea || card.oneIdea || '',
+        experiment: ep.experiment || card.experiment || '',
+        takeaways: (ep.takeaways && ep.takeaways.length) ? ep.takeaways : (card.takeaways || []),
+        clips: (ep.clips && ep.clips.length) ? ep.clips : (card.clips || []),
         image: ep.image || card.image || '',
+      };
+    }
+
+    // Full-fidelity permanent snapshot including takeaways, clips, oneIdea, and experiment
+    function archiveEpisode(ep) {
+      if (!ep || !ep.id) return;
+      const full = enrichEpisode(ep);
+      state.archive[full.id] = {
+        id: full.id,
+        showTitle: full.showTitle || '',
+        title: full.title || '',
+        lane: full.lane || '',
+        outside: Boolean(full.outside),
+        badge: full.badge || '',
+        why: full.why || '',
+        oneIdea: full.oneIdea || '',
+        experiment: full.experiment || '',
+        durationMin: full.durationMin || null,
+        pubDate: full.pubDate || '',
+        source: full.source || '',
+        youtubeUrl: full.youtubeUrl || '',
+        pocketCastsUrl: full.pocketCastsUrl || '',
+        pocketCastsScope: full.pocketCastsScope || 'episode',
+        image: full.image || '',
+        takeaways: Array.isArray(full.takeaways) ? full.takeaways : [],
+        clips: Array.isArray(full.clips) ? full.clips : [],
       };
     }
 
     function allKnownEpisodes() {
       const map = new Map();
-      // 1. Archive (oldest retained snapshots)
       for (const ep of Object.values(state.archive)) {
         if (ep && ep.id) map.set(ep.id, ep);
       }
-      // 2. Permanent Bang Cards (always retained regardless of Sunday refresh or Heard status)
       for (const c of state.bangCards) {
-        if (c && c.id) {
-          const prev = map.get(c.id) || {};
-          map.set(c.id, { ...prev, ...c });
-        }
+        if (c && c.id) map.set(c.id, { ...(map.get(c.id) || {}), ...c });
       }
-      // 3. Live picks (freshest metadata)
       for (const p of state.picks) {
-        if (p && p.id) {
-          const prev = map.get(p.id) || {};
-          map.set(p.id, { ...prev, ...p });
-        }
+        if (p && p.id) map.set(p.id, { ...(map.get(p.id) || {}), ...p });
       }
       return [...map.values()].map(enrichEpisode);
     }
@@ -626,233 +666,287 @@
       return allKnownEpisodes().find((e) => e.id === id) || null;
     }
 
-    function matchesSearch(ep, q) {
-      if (!q) return true;
-      const note = state.notes[ep.id] || '';
-      const hay = [
-        ep.title,
-        ep.showTitle,
-        ep.why,
-        ...(ep.takeaways || []),
-        note,
-      ].join(' ').toLowerCase();
-      return hay.includes(q);
+    function isBangCard(ep) {
+      return Boolean(ep && (
+        (Array.isArray(ep.takeaways) && ep.takeaways.length > 0) ||
+        Boolean(ep.oneIdea)
+      ));
     }
 
-    function cardEntries() {
+    function hasNote(id) {
+      return Boolean((state.notes[id] || '').trim());
+    }
+
+    function libraryEpisodes() {
       const all = allKnownEpisodes();
       const q = state.search.trim().toLowerCase();
       return all.filter((ep) => {
-        const hasTakeaways = Array.isArray(ep.takeaways) && ep.takeaways.length > 0;
-        const hasNote = Boolean((state.notes[ep.id] || '').trim());
-        return (hasTakeaways || hasNote) && matchesSearch(ep, q);
+        const inCards = isBangCard(ep) || hasNote(ep.id);
+        const inHeard = state.heard.has(ep.id);
+        const inSaved = state.saved.has(ep.id);
+        if (state.libFilter === 'cards' && !inCards) return false;
+        if (state.libFilter === 'heard' && !inHeard) return false;
+        if (state.libFilter === 'saved' && !inSaved) return false;
+        if (state.libFilter === 'all' && !(inCards || inHeard || inSaved)) return false;
+        if (!q) return true;
+        const hay = [
+          ep.title, ep.showTitle, ep.why, ep.oneIdea, ep.experiment,
+          ...(ep.takeaways || []), state.notes[ep.id] || '',
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
       });
     }
 
-    function filteredPicks() {
-      const q = state.search.trim().toLowerCase();
-      if (state.tab === 'saved') {
-        return allKnownEpisodes().filter((p) => state.saved.has(p.id) && matchesSearch(p, q));
+    function weeklyUsedCount() {
+      const cutoff = Date.now() - 7 * DAY_MS;
+      let total = 0;
+      for (const rec of Object.values(state.resurface)) {
+        const dates = Array.isArray(rec?.usedDates) ? rec.usedDates : [];
+        total += dates.filter((ts) => typeof ts === 'number' && ts >= cutoff).length;
       }
-      if (state.tab === 'heard') {
-        return allKnownEpisodes().filter((p) => state.heard.has(p.id) && matchesSearch(p, q));
-      }
-      if (state.tab === 'cards') {
-        return cardEntries();
-      }
-      return state.picks.map(enrichEpisode).filter((p) => {
-        if (state.heard.has(p.id) || state.snoozed.has(p.id)) return false;
-        if (state.lane === 'outside' && !p.outside) return false;
-        else if (state.lane === 'outlier' && p.source !== 'outlier') return false;
-        else if (state.lane === 'award' && p.source !== 'award' && p.source !== 'buzz') return false;
-        else if (!['all', 'outside', 'outlier', 'award'].includes(state.lane) && p.lane !== state.lane) return false;
+      return total;
+    }
 
-        const m = p.durationMin || 60;
-        if (state.len === 'short' && m >= 60) return false;
-        if (state.len === 'mid' && (m < 60 || m > 120)) return false;
-        if (state.len === 'long' && m <= 120) return false;
+    function currentResurfaceIdea() {
+      const pool = allKnownEpisodes().filter((ep) => Boolean(ep.oneIdea) || hasNote(ep.id));
+      if (!pool.length) return null;
+      const now = Date.now();
+      const due = [];
+      const later = [];
+      for (const ep of pool) {
+        const rec = state.resurface[ep.id] || { uses: 0, nextDueAt: 0 };
+        const item = { ep, rec };
+        if ((rec.nextDueAt || 0) <= now) due.push(item);
+        else later.push(item);
+      }
+      due.sort((a, b) => (a.rec.nextDueAt || 0) - (b.rec.nextDueAt || 0));
+      later.sort((a, b) => (a.rec.nextDueAt || 0) - (b.rec.nextDueAt || 0));
+      const ordered = due.length ? [...due, ...later] : later;
+      return ordered[state.ideaOffset % ordered.length].ep;
+    }
+
+    function walkCandidates() {
+      const now = Date.now();
+      const list = state.picks.map(enrichEpisode).filter((p) => {
+        if (state.heard.has(p.id)) return false;
+        const snz = state.snoozed[p.id];
+        if (typeof snz === 'number' && snz > now) return false;
         return true;
       });
+      // Put Bang Cards first for immediate learning punch, then Scout score
+      list.sort((a, b) => {
+        const ba = isBangCard(a) ? 1 : 0;
+        const bb = isBangCard(b) ? 1 : 0;
+        if (bb !== ba) return bb - ba;
+        return (b.score || 0) - (a.score || 0);
+      });
+      return list;
     }
 
-    function isDrawerOpen(id) {
-      if (state.tab === 'cards') return !state.closedInCards.has(id);
-      return state.openDrawers.has(id);
+    function badgeClass(p) {
+      if (isBangCard(p)) return 'badge bang';
+      if (p.source === 'outlier') return 'badge outlier';
+      if (p.lane === 'connect') return 'badge connect';
+      return 'badge';
+    }
+
+    function drawerMarkup(p) {
+      const takeaways = Array.isArray(p.takeaways) ? p.takeaways : [];
+      const clips = Array.isArray(p.clips) ? p.clips : [];
+      const noteVal = state.notes[p.id] || '';
+      return `
+        <div class="takeaways-box">
+          ${takeaways.length ? `
+            <div class="takeaways-head">Key Takeaways</div>
+            <ol class="takeaways-list">${takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+          ` : ''}
+          ${clips.length ? `
+            <div class="clips-wrap">
+              ${clips.map((c) => `<a class="clip-pill" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="clip-ts">${esc(c.ts)}</span><span>${esc(c.label)}</span></a>`).join('')}
+            </div>
+          ` : ''}
+          <div>
+            <div class="note-label-row">
+              <span>My takeaway note</span>
+              <span class="note-saved" id="ns-${esc(p.id)}">Saved</span>
+            </div>
+            <textarea class="note-input" data-note-id="${esc(p.id)}" placeholder="Dictate or type your 1-line takeaway...">${esc(noteVal)}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    function episodeCardMarkup(p, opts = {}) {
+      const isSaved = state.saved.has(p.id);
+      const isHeard = state.heard.has(p.id);
+      const hasCard = isBangCard(p);
+      const open = opts.open;
+      const pcAttrs = isMobileOrStandalone ? '' : ' target="_blank" rel="noopener"';
+      const hookText = p.oneIdea || p.why || '';
+      const drawerBtnText = hasCard
+        ? (open ? 'Hide Card' : 'Takeaways')
+        : (open ? 'Hide Note' : (hasNote(p.id) ? 'My Note' : '+ Note'));
+
+      return `
+        <article class="card ${opts.hero ? 'hero-card' : ''}">
+          <div class="card-top">
+            <img class="art" src="${esc(p.image || FALLBACK_ART)}" alt="" loading="lazy" onerror="this.src='${FALLBACK_ART}'" />
+            <div class="meta">
+              <div class="badge-row">
+                <span class="${badgeClass(p)}">${esc(hasCard ? 'Bang Card' : (p.badge || 'Pick'))}</span>
+                ${opts.showHeardTag && isHeard ? '<span class="badge heard-tag">Heard</span>' : ''}
+              </div>
+              <div class="show-name">${esc(p.showTitle)}</div>
+              <h2 class="ep-title">${esc(p.title)}</h2>
+              <div class="ep-info">${[fmtDate(p.pubDate), fmtDur(p.durationMin)].filter(Boolean).join(' · ')}</div>
+            </div>
+          </div>
+          ${hookText ? `<p class="hook">${esc(hookText)}</p>` : ''}
+          <div class="cta-row">
+            ${p.pocketCastsUrl
+              ? `<a class="btn btn-primary" href="${esc(p.pocketCastsUrl)}"${pcAttrs}>Open episode</a>`
+              : `<span class="btn btn-primary" style="opacity:0.5;pointer-events:none;">No link</span>`
+            }
+            ${p.youtubeUrl ? `<a class="btn" href="${esc(p.youtubeUrl)}" target="_blank" rel="noopener">YouTube</a>` : ''}
+          </div>
+          <div class="sub-row">
+            ${opts.hero ? `<button class="btn btn-quiet" data-act="surprise" data-id="${esc(p.id)}">Surprise me</button>` : ''}
+            <button class="btn btn-quiet" data-act="drawer" data-id="${esc(p.id)}">${drawerBtnText}</button>
+            <button class="btn btn-quiet ${isSaved ? 'saved' : ''}" data-act="save" data-id="${esc(p.id)}">${isSaved ? 'Saved' : 'Save'}</button>
+            <button class="btn btn-quiet" data-act="heard" data-id="${esc(p.id)}">${isHeard ? 'Undo' : 'Heard'}</button>
+          </div>
+          ${open ? drawerMarkup(p) : ''}
+        </article>
+      `;
+    }
+
+    function updateLibCount() {
+      const n = allKnownEpisodes().filter((ep) => isBangCard(ep) || hasNote(ep.id) || state.heard.has(ep.id) || state.saved.has(ep.id)).length;
+      $('libCount').textContent = n;
+    }
+
+    function renderWalk() {
+      const cands = walkCandidates();
+      const hero = cands[0] || null;
+      const rest = cands.slice(1);
+      const idea = currentResurfaceIdea();
+      const usedWeek = weeklyUsedCount();
+
+      let html = '';
+
+      // 1. TODAY'S WALK
+      html += `<div class="section-head"><span class="section-label">Today's Walk</span></div>`;
+      if (hero) {
+        html += episodeCardMarkup(hero, { hero: true, open: state.openDrawers.has(hero.id) });
+      } else {
+        const hasSnoozed = Object.keys(state.snoozed).length > 0;
+        html += `<div class="empty">You cleared today's walk queue.${hasSnoozed ? '<br><br><button class="btn" data-act="reset-snooze">Show skipped picks</button>' : ''}</div>`;
+      }
+
+      // 2. USE THIS TODAY (1/7/30-day spaced resurfacing + single weekly scoreboard)
+      html += `<div class="section-head"><span class="section-label">Use This Today</span><span class="score-pill">Used this week: ${usedWeek}</span></div>`;
+      if (idea) {
+        const rec = state.resurface[idea.id] || { uses: 0 };
+        const ideaText = idea.oneIdea || (state.notes[idea.id] || '').trim();
+        const expText = idea.experiment || 'Try applying this note in one real conversation today.';
+        html += `
+          <article class="card idea-card">
+            <div class="badge-row" style="margin-bottom:0;">
+              <span class="badge bang">${esc(idea.showTitle || 'Card')}</span>
+              ${rec.uses ? `<span class="ep-info">Practiced ${rec.uses}x</span>` : '<span class="ep-info">Ready to try</span>'}
+            </div>
+            <p class="idea-main">${esc(ideaText)}</p>
+            <p class="idea-exp">${esc(expText)}</p>
+            <div class="cta-row">
+              <button class="btn btn-emerald" data-act="used-idea" data-id="${esc(idea.id)}">Used it</button>
+              <button class="btn" data-act="next-idea">Next idea</button>
+              <button class="btn" data-act="open-card" data-id="${esc(idea.id)}">Card</button>
+            </div>
+          </article>
+        `;
+      }
+
+      // 3. Collapsed Browse All drawer
+      if (rest.length) {
+        html += `<button class="browse-toggle" data-act="toggle-browse">${state.browseOpen ? 'Hide all picks' : `Browse all picks (${rest.length} more)`}</button>`;
+        if (state.browseOpen) {
+          const bf = state.browseFilter;
+          const filteredRest = rest.filter((p) => {
+            if (bf === 'outside') return Boolean(p.outside);
+            if (bf === 'connect') return p.lane === 'connect';
+            if (bf === 'outlier') return p.source === 'outlier';
+            return true;
+          });
+          html += `
+            <div class="filter-strip">
+              <button class="chip ${bf === 'all' ? 'active' : ''}" data-bf="all">All</button>
+              <button class="chip ${bf === 'outside' ? 'active' : ''}" data-bf="outside">Outside Bubble</button>
+              <button class="chip ${bf === 'connect' ? 'active' : ''}" data-bf="connect">Connect</button>
+              <button class="chip ${bf === 'outlier' ? 'active' : ''}" data-bf="outlier">Outliers</button>
+            </div>
+            ${filteredRest.map((p) => episodeCardMarkup(p, { hero: false, open: state.openDrawers.has(p.id) })).join('') || '<div class="empty">Nothing matches that filter.</div>'}
+          `;
+        }
+      }
+
+      $('walkView').innerHTML = html;
+    }
+
+    function renderLib() {
+      const list = libraryEpisodes();
+      if (!list.length) {
+        $('libCards').innerHTML = `<div class="empty">${state.search ? 'Nothing matches that search.' : 'Nothing saved here yet.'}</div>`;
+        return;
+      }
+      $('libCards').innerHTML = list.map((p) => {
+        const defaultOpen = state.libFilter === 'cards' ? !state.closedInCards.has(p.id) : state.openDrawers.has(p.id);
+        return episodeCardMarkup(p, { hero: false, open: defaultOpen, showHeardTag: true });
+      }).join('');
     }
 
     function render() {
-      $('savedCount').textContent = state.saved.size;
-      const totalCards = allKnownEpisodes().filter((ep) => {
-        const hasTakeaways = Array.isArray(ep.takeaways) && ep.takeaways.length > 0;
-        const hasNote = Boolean((state.notes[ep.id] || '').trim());
-        return hasTakeaways || hasNote;
-      }).length;
-      $('cardsCount').textContent = totalCards;
-
-      $('tabPicks').classList.toggle('active', state.tab === 'picks');
-      $('tabSaved').classList.toggle('active', state.tab === 'saved');
-      $('tabHeard').classList.toggle('active', state.tab === 'heard');
-      $('tabCards').classList.toggle('active', state.tab === 'cards');
-      $('filtersWrap').classList.toggle('hidden', state.tab !== 'picks');
-      $('searchWrap').classList.toggle('hidden', state.tab === 'picks');
-
-      const list = filteredPicks();
-      const visible = state.tab === 'picks' ? list.slice(0, state.limit) : list;
-      const fallback = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#1b2130"/><circle cx="32" cy="32" r="14" fill="#f59e0b"/></svg>');
-
-      if (!visible.length) {
-        const msg =
-          state.tab === 'saved'
-            ? (state.search ? 'No saved episodes match that search.' : 'No saved episodes yet. Tap Save on any pick to keep it forever.')
-            : state.tab === 'heard'
-              ? (state.search ? 'No heard episodes match that search.' : 'Nothing marked heard yet.')
-              : state.tab === 'cards'
-                ? (state.search ? 'No Bang Cards or notes match that search.' : 'No Bang Cards yet.')
-                : 'No episodes match these filters. Try widening length or lane.';
-        $('cards').innerHTML = `<div class="empty">${msg}</div>`;
-      } else {
-        $('cards').innerHTML = visible
-          .map((p) => {
-            const isSaved = state.saved.has(p.id);
-            const isHeard = state.heard.has(p.id);
-            const takeaways = Array.isArray(p.takeaways) ? p.takeaways : [];
-            const clips = Array.isArray(p.clips) ? p.clips : [];
-            const noteVal = state.notes[p.id] || '';
-            const open = isDrawerOpen(p.id);
-            const badgeCls =
-              p.source === 'outlier'
-                ? 'badge outlier'
-                : p.lane === 'connect'
-                  ? 'badge connect'
-                  : p.source === 'award' || p.source === 'buzz'
-                    ? 'badge award'
-                    : 'badge';
-            const pcHref = pcUrl(p);
-            const pcAttrs = isMobileOrStandalone ? '' : ' target="_blank" rel="noopener"';
-            const pcLabel = p.pocketCastsScope === 'podcast' ? 'Open Show in Pocket Casts' : 'Open in Pocket Casts';
-            const drawerBtnLabel = takeaways.length
-              ? (open ? 'Hide Takeaways' : `Takeaways (${takeaways.length})`)
-              : (open ? 'Hide Note' : (noteVal.trim() ? 'My Note' : '+ Note'));
-
-            return `
-              <article class="card">
-                <div class="card-top">
-                  <img class="art" src="${esc(p.image || fallback)}" alt="" loading="lazy" onerror="this.src='${fallback}'" />
-                  <div class="meta">
-                    <div class="badge-row">
-                      <span class="${badgeCls}">${esc(p.badge || 'Pick')}</span>
-                      ${state.tab === 'cards' && isHeard ? '<span class="badge heard-tag">Heard</span>' : ''}
-                    </div>
-                    <div class="show-name">${esc(p.showTitle)}</div>
-                    <h2 class="ep-title">${esc(p.title)}</h2>
-                    <div class="ep-info">${[fmtDate(p.pubDate), fmtDur(p.durationMin)].filter(Boolean).join(' · ')}</div>
-                  </div>
-                </div>
-                <p class="why">${esc(p.why)}</p>
-                <div class="actions">
-                  ${
-                    pcHref
-                      ? `<a class="btn btn-primary" href="${esc(pcHref)}"${pcAttrs}>${pcLabel}</a>`
-                      : `<span class="btn btn-primary" style="opacity:0.5;pointer-events:none;">Link Unavailable</span>`
-                  }
-                  ${
-                    p.youtubeUrl
-                      ? `<a class="btn" href="${esc(p.youtubeUrl)}" target="_blank" rel="noopener">Watch on YouTube</a>`
-                      : `<button class="btn ${isSaved ? 'btn-saved' : ''}" data-act="save" data-id="${esc(p.id)}">${isSaved ? 'Saved' : 'Save'}</button>`
-                  }
-                </div>
-                <div class="actions-secondary">
-                  <button class="btn btn-sub ${takeaways.length ? 'btn-card' : ''}" data-act="drawer" data-id="${esc(p.id)}">${drawerBtnLabel}</button>
-                  ${p.youtubeUrl ? `<button class="btn btn-sub ${isSaved ? 'btn-saved' : ''}" data-act="save" data-id="${esc(p.id)}">${isSaved ? 'Saved' : 'Save'}</button>` : ''}
-                  <button class="btn btn-sub" data-act="heard" data-id="${esc(p.id)}">${isHeard ? 'Undo Heard' : 'Heard It'}</button>
-                  ${state.tab === 'picks' ? `<button class="btn btn-sub" data-act="snooze" data-id="${esc(p.id)}">Not Today</button>` : ''}
-                </div>
-                ${
-                  open
-                    ? `
-                      <div class="takeaways-box">
-                        ${
-                          takeaways.length
-                            ? `
-                              <div class="takeaways-head">Key Takeaways</div>
-                              <ol class="takeaways-list">
-                                ${takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}
-                              </ol>
-                            `
-                            : ''
-                        }
-                        ${
-                          clips.length
-                            ? `
-                              <div class="clips-wrap">
-                                ${clips.map((c) => `<a class="clip-pill" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="clip-ts">${esc(c.ts)}</span><span>${esc(c.label)}</span></a>`).join('')}
-                              </div>
-                            `
-                            : ''
-                        }
-                        <div class="note-wrap">
-                          <div class="note-label-row">
-                            <span>My takeaway note (kept permanently)</span>
-                            <span class="note-saved" id="ns-${esc(p.id)}">Saved</span>
-                          </div>
-                          <textarea class="note-input" data-note-id="${esc(p.id)}" placeholder="Add your 1-line takeaway after listening...">${esc(noteVal)}</textarea>
-                        </div>
-                      </div>
-                    `
-                    : ''
-                }
-              </article>
-            `;
-          })
-          .join('');
-      }
-
-      const showMore = state.tab === 'picks' && list.length > state.limit;
-      const showReset = state.tab === 'picks' && state.snoozed.size > 0;
-      $('moreWrap').classList.toggle('hidden', !showMore && !showReset);
-      $('showMoreBtn').classList.toggle('hidden', !showMore);
-      $('showMoreBtn').textContent = `Show 3 More (${list.length - state.limit} left)`;
-      $('resetSnoozeBtn').classList.toggle('hidden', !showReset);
+      updateLibCount();
+      $('tabWalk').classList.toggle('active', state.tab === 'walk');
+      $('tabLib').classList.toggle('active', state.tab === 'lib');
+      $('walkView').classList.toggle('hidden', state.tab !== 'walk');
+      $('libView').classList.toggle('hidden', state.tab !== 'lib');
+      if (state.tab === 'walk') renderWalk();
+      else renderLib();
     }
 
-    $('tabPicks').onclick = () => { state.tab = 'picks'; render(); };
-    $('tabSaved').onclick = () => { state.tab = 'saved'; render(); };
-    $('tabHeard').onclick = () => { state.tab = 'heard'; render(); };
-    $('tabCards').onclick = () => { state.tab = 'cards'; render(); };
-
-    $('searchInput').oninput = (e) => {
-      state.search = e.target.value || '';
-      render();
-    };
-
-    $('laneStrip').onclick = (e) => {
-      const b = e.target.closest('.chip');
-      if (!b) return;
-      state.lane = b.dataset.lane;
-      state.limit = 3;
-      $('laneStrip').querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x === b));
-      render();
-    };
-
-    $('lenStrip').onclick = (e) => {
-      const b = e.target.closest('.chip');
-      if (!b) return;
-      state.len = b.dataset.len;
-      state.limit = 3;
-      $('lenStrip').querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x === b));
-      render();
-    };
-
-    $('showMoreBtn').onclick = () => { state.limit += 3; render(); };
-    $('resetSnoozeBtn').onclick = () => { state.snoozed.clear(); render(); toast('Cleared Not Today'); };
-
-    $('cards').onclick = (e) => {
+    function handleAction(e) {
+      const bfBtn = e.target.closest('[data-bf]');
+      if (bfBtn) {
+        state.browseFilter = bfBtn.dataset.bf;
+        render();
+        return;
+      }
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const { act, id } = btn.dataset;
-      const ep = findEpisode(id);
+      const ep = id ? findEpisode(id) : null;
+
+      if (act === 'toggle-browse') {
+        state.browseOpen = !state.browseOpen;
+        render();
+        return;
+      }
+      if (act === 'reset-snooze') {
+        state.snoozed = {};
+        saveLocal();
+        toast('Skipped picks restored');
+        render();
+        return;
+      }
+      if (act === 'surprise') {
+        state.snoozed[id] = Date.now() + SNOOZE_MS;
+        saveLocal();
+        toast('Skipped for 24 hours');
+        render();
+        return;
+      }
       if (act === 'drawer') {
-        if (state.tab === 'cards') {
+        if (state.tab === 'lib' && state.libFilter === 'cards') {
           if (state.closedInCards.has(id)) state.closedInCards.delete(id);
           else state.closedInCards.add(id);
         } else {
@@ -869,28 +963,56 @@
         } else {
           state.saved.add(id);
           archiveEpisode(ep);
-          toast('Saved permanently to phone');
+          toast('Saved to Library');
         }
         saveLocal();
-      } else if (act === 'heard') {
+        render();
+        return;
+      }
+      if (act === 'heard') {
         if (state.heard.has(id)) {
           state.heard.delete(id);
-          toast('Moved back to Picks');
+          toast('Moved back to Walk');
         } else {
           state.heard.add(id);
           state.saved.delete(id);
           archiveEpisode(ep);
-          toast('Marked Heard (kept in Heard & Cards)');
+          toast('Kept permanently in Library');
         }
         saveLocal();
-      } else if (act === 'snooze') {
-        state.snoozed.add(id);
-        toast('Hidden for today');
+        render();
+        return;
       }
-      render();
-    };
+      if (act === 'used-idea') {
+        const now = Date.now();
+        const prev = state.resurface[id] || { uses: 0, usedDates: [] };
+        const uses = (prev.uses || 0) + 1;
+        const intervalDays = uses === 1 ? 1 : uses === 2 ? 7 : 30;
+        const usedDates = [...(Array.isArray(prev.usedDates) ? prev.usedDates : []), now].slice(-50);
+        state.resurface[id] = { uses, lastUsedAt: now, nextDueAt: now + intervalDays * DAY_MS, usedDates };
+        saveLocal();
+        toast(`Logged! Back in ${intervalDays}d`);
+        state.ideaOffset = 0;
+        render();
+        return;
+      }
+      if (act === 'next-idea') {
+        state.ideaOffset += 1;
+        render();
+        return;
+      }
+      if (act === 'open-card') {
+        state.tab = 'lib';
+        state.libFilter = 'cards';
+        state.search = '';
+        $('searchInput').value = '';
+        state.closedInCards.delete(id);
+        $('libFilterStrip').querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x.dataset.lf === 'cards'));
+        render();
+      }
+    }
 
-    $('cards').addEventListener('input', (e) => {
+    function handleNoteInput(e) {
       const ta = e.target.closest('[data-note-id]');
       if (!ta) return;
       const id = ta.dataset.noteId;
@@ -902,20 +1024,102 @@
         delete state.notes[id];
       }
       saveLocal();
-      const indicator = $('ns-' + id);
-      if (indicator) {
-        indicator.classList.add('show');
-        clearTimeout(indicator._t);
-        indicator._t = setTimeout(() => indicator.classList.remove('show'), 1400);
+      updateLibCount();
+      const ind = $('ns-' + id);
+      if (ind) {
+        ind.classList.add('show');
+        clearTimeout(ind._t);
+        ind._t = setTimeout(() => ind.classList.remove('show'), 1400);
       }
-      // Update Cards tab count live without losing textarea focus
-      const totalCards = allKnownEpisodes().filter((ep) => {
-        const hasTakeaways = Array.isArray(ep.takeaways) && ep.takeaways.length > 0;
-        const hasNote = Boolean((state.notes[ep.id] || '').trim());
-        return hasTakeaways || hasNote;
-      }).length;
-      $('cardsCount').textContent = totalCards;
-    });
+    }
+
+    function buildBackupPayload() {
+      return JSON.stringify({
+        app: 'podcast-scout',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        saved: [...state.saved],
+        heard: [...state.heard],
+        archive: state.archive,
+        notes: state.notes,
+        snoozed: state.snoozed,
+        resurface: state.resurface,
+      }, null, 2);
+    }
+
+    function applyBackup(data) {
+      if (!data || data.app !== 'podcast-scout') {
+        toast('Not a valid Podcast Scout backup');
+        return;
+      }
+      if (Array.isArray(data.saved)) state.saved = new Set(data.saved);
+      if (Array.isArray(data.heard)) state.heard = new Set(data.heard);
+      if (data.archive && typeof data.archive === 'object') state.archive = { ...state.archive, ...data.archive };
+      if (data.notes && typeof data.notes === 'object') state.notes = { ...state.notes, ...data.notes };
+      if (data.snoozed && typeof data.snoozed === 'object') state.snoozed = pruneSnoozed(data.snoozed);
+      if (data.resurface && typeof data.resurface === 'object') state.resurface = { ...state.resurface, ...data.resurface };
+      saveLocal();
+      render();
+      toast('Backup restored');
+    }
+
+    $('tabWalk').onclick = () => { state.tab = 'walk'; render(); };
+    $('tabLib').onclick = () => { state.tab = 'lib'; render(); };
+    $('walkView').addEventListener('click', handleAction);
+    $('libView').addEventListener('click', handleAction);
+    $('walkView').addEventListener('input', handleNoteInput);
+    $('libView').addEventListener('input', handleNoteInput);
+
+    $('searchInput').oninput = (e) => {
+      state.search = e.target.value || '';
+      renderLib();
+    };
+
+    $('libFilterStrip').onclick = (e) => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      state.libFilter = b.dataset.lf;
+      $('libFilterStrip').querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x === b));
+      renderLib();
+    };
+
+    $('btnDlBackup').onclick = () => {
+      const blob = new Blob([buildBackupPayload()], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `podcast-scout-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast('Backup downloaded');
+    };
+
+    $('btnCopyBackup').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(buildBackupPayload());
+        toast('Backup copied');
+      } catch {
+        toast('Copy blocked on this browser');
+      }
+    };
+
+    $('btnRestore').onclick = () => $('restoreFile').click();
+    $('restoreFile').onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyBackup(JSON.parse(String(reader.result || '{}')));
+        } catch {
+          toast('Could not read backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    };
 
     Promise.all([
       fetch('./episodes.json', { cache: 'no-cache' }).then((r) => r.json()),
@@ -925,20 +1129,17 @@
         state.picks = epData.picks || [];
         state.asOf = epData.asOf;
         state.bangCards = cardData.cards || [];
-        // Keep archive fresh if any saved/heard item currently appears in picks/cards
-        let changed = false;
+        // Upgrade/hydrate archived episodes with full Bang Card fields if matched exactly
         for (const id of new Set([...state.saved, ...state.heard, ...Object.keys(state.notes)])) {
-          if (!state.archive[id]) {
-            const ep = findEpisode(id);
-            if (ep) { archiveEpisode(ep); changed = true; }
-          }
+          const ep = findEpisode(id);
+          if (ep) archiveEpisode(ep);
         }
-        if (changed) saveLocal();
-        $('asOf').textContent = `Mind-expanding picks · as of ${fmtDate(epData.asOf)}`;
+        saveLocal();
+        $('asOf').textContent = `1 walk · 1 mind · 1 idea · ${fmtDate(epData.asOf)}`;
         render();
       })
       .catch(() => {
-        $('cards').innerHTML = '<div class="empty">Could not load episodes.json.</div>';
+        $('walkView').innerHTML = '<div class="empty">Could not load episodes.json.</div>';
       });
   </script>
 </body>

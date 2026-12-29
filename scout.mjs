@@ -22,7 +22,7 @@ const CORE_FEEDS = [
   { id: 'hardcore-history', title: "Dan Carlin's Hardcore History", weight: 18, feedUrl: 'https://feeds.feedburner.com/dancarlin/history?format=xml', pcUuid: '3ec78c50-0d62-012e-fb9c-00163e1b201c' },
   { id: 'fall-civ', title: 'Fall of Civilizations Podcast', weight: 18, feedUrl: 'https://anchor.fm/s/101adcf44/podcast/rss', pcUuid: '6b9669b0-ffd3-0136-324e-08b04944ede4' },
   { id: '500-songs', title: 'A History of Rock Music in 500 Songs', weight: 16, feedUrl: 'https://500songs.com/feed/podcast/', pcUuid: 'afe3b050-a3d2-0136-7b93-27f978dac4db' },
-  { id: 'doac', title: 'The Diary Of A CEO', weight: 10, maxPerShow: 2, feedUrl: 'https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn', pcUuid: '25cff630-8e89-0135-9038-63f4b61a9224', ytChannelId: 'UCGq-a57w-aPwyi3pW7XLiHw' },
+  { id: 'doac', title: 'The Diary Of A CEO', weight: 10, maxPerShow: 3, feedUrl: 'https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn', pcUuid: '25cff630-8e89-0135-9038-63f4b61a9224', ytChannelId: 'UCGq-a57w-aPwyi3pW7XLiHw' },
   // Outside-your-bubble discovery shows
   { id: 'tyler-cowen', title: 'Conversations with Tyler', weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/137081/destinations/850607.xml', pcUuid: '359848b0-c0fe-0132-381c-0b39892d38e0' },
   { id: 'founders', title: 'Founders', weight: 24, outside: true, feedUrl: 'https://feeds.megaphone.fm/DSLLC6297708582', pcUuid: 'ae4a9160-7d9b-0134-9030-3327a14bcdba' },
@@ -107,15 +107,17 @@ async function fetchYouTubeOutliers(channelId) {
       const views = Number(block.match(/views="(\d+)"/i)?.[1] || 0);
       const published = (block.match(/<published>([^<]+)<\/published>/i)?.[1] || '').trim();
       const publishedMs = published ? Date.parse(published) : NaN;
+      const ageDays = Number.isFinite(publishedMs) ? Math.max(3, (Date.now() - publishedMs) / 86400000) : 30;
+      const viewsPerDay = views / ageDays;
       if (title && views > 0) {
-        entries.push({ title, videoId, views, published, publishedMs, tokens: new Set(cleanTokens(title)) });
+        entries.push({ title, videoId, views, published, publishedMs, viewsPerDay, tokens: new Set(cleanTokens(title)) });
       }
     }
-    const med = median(entries.map((e) => e.views));
+    const medVelocity = median(entries.map((e) => e.viewsPerDay));
     return entries.map((e) => ({
       ...e,
-      medianViews: med,
-      multiplier: med > 0 ? Math.round((e.views / med) * 10) / 10 : 1,
+      medianViewsPerDay: Math.round(medVelocity),
+      multiplier: medVelocity > 0 ? Math.round((e.viewsPerDay / medVelocity) * 10) / 10 : 1,
     }));
   } catch {
     return [];
@@ -243,7 +245,7 @@ const CURATED_STANDOUTS = [
     durationMin: 74,
     pubDate: '2025-10-15T12:00:00.000Z',
     source: 'buzz',
-    score: 96,
+    score: 85,
     pocketCastsUrl: 'https://pca.st/episode/74faf5fc-a278-434f-a1f4-71617385aecc',
     pocketCastsScope: 'episode',
     pocketCastsQuery: 'Making Sense Sam Harris Alain de Botton',
@@ -259,7 +261,7 @@ const CURATED_STANDOUTS = [
     durationMin: 118,
     pubDate: '2025-02-12T12:00:00.000Z',
     source: 'buzz',
-    score: 95,
+    score: 83,
     pocketCastsUrl: 'https://pca.st/episode/97484a91-4f41-44e5-b64a-43bcae1d15bf',
     pocketCastsScope: 'episode',
     pocketCastsQuery: 'Tim Ferriss Jon Batiste 775',
@@ -276,7 +278,7 @@ const CURATED_STANDOUTS = [
     durationMin: 48,
     pubDate: '2026-03-20T12:00:00.000Z',
     source: 'award',
-    score: 92,
+    score: 81,
     pocketCastsUrl: 'https://pca.st/podcast/f5b97290-0422-012e-f9a0-00163e1b201c',
     pocketCastsScope: 'podcast',
     pocketCastsQuery: 'Radiolab',
@@ -293,24 +295,42 @@ const CURATED_STANDOUTS = [
     durationMin: 28,
     pubDate: '2025-04-01T12:00:00.000Z',
     source: 'award',
-    score: 88,
+    score: 77,
     pocketCastsUrl: 'https://pca.st/podcast/7a6865f0-6909-0137-f267-1d245fc5f9cf',
     pocketCastsScope: 'podcast',
     pocketCastsQuery: 'Overheard at National Geographic',
     image: '',
   },
   {
-    id: 'curated-modernwisdom-duhigg',
-    showTitle: 'Modern Wisdom',
-    title: '#909: The Secret Habits Of Supercommunicators (Charles Duhigg)',
+    id: 'curated-doac-joe-hudson',
+    showTitle: 'The Diary Of A CEO',
+    title: "Joe Hudson (Sam Altman's Coach): Why Your Brain Makes You Quit Your Goals",
     lane: 'connect',
     outside: true,
-    badge: 'Connect & Communicate',
+    badge: 'Bang Card',
+    why: "Sam Altman's executive coach explains why shame-driven goals make your brain quit and how emotional fluidity, clean fuel, and small experiments unlock lasting change.",
+    durationMin: 124,
+    pubDate: '2026-12-17T12:00:00.000Z',
+    source: 'connect',
+    score: 95,
+    youtubeUrl: 'https://www.youtube.com/watch?v=mdYvVIWqg_8',
+    pocketCastsUrl: 'https://pca.st/episode/0ff9cedb-1dc9-4b35-b2c4-84bf256e3b4b',
+    pocketCastsScope: 'episode',
+    pocketCastsQuery: 'Diary of a CEO Joe Hudson Sam Altman Coach',
+    image: 'https://assets.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/podcasts/xmsftuzjjykcmqwolaqn6mdn/cs9v0tiwz4lv6yfo3vt6q6dx.png',
+  },
+  {
+    id: 'curated-modernwisdom-duhigg',
+    showTitle: 'Modern Wisdom',
+    title: 'EP 909: The Secret Habits Of Supercommunicators (Charles Duhigg)',
+    lane: 'connect',
+    outside: true,
+    badge: 'Bang Card',
     why: 'Author of Supercommunicators breaks down the 3 hidden conversation modes (Practical, Emotional, Social) and why matching mode unlocks instant trust.',
     durationMin: 73,
     pubDate: '2025-03-01T12:00:00.000Z',
     source: 'connect',
-    score: 97,
+    score: 93,
     youtubeUrl: 'https://www.youtube.com/watch?v=lg48Bi9DA54',
     pocketCastsUrl: 'https://pca.st/episode/e0c6c318-534a-4862-bcbe-880db8c11690',
     pocketCastsScope: 'episode',
@@ -327,7 +347,7 @@ const CURATED_STANDOUTS = [
     durationMin: 64,
     pubDate: '2022-05-30T12:00:00.000Z',
     source: 'connect',
-    score: 96,
+    score: 91,
     youtubeUrl: 'https://www.youtube.com/watch?v=8bUGVETockI',
     pocketCastsUrl: 'https://pca.st/episode/b8f0ac2d-8a86-455b-97d6-757a0c38cb54',
     pocketCastsScope: 'episode',
@@ -345,7 +365,7 @@ const CURATED_STANDOUTS = [
     durationMin: 55,
     pubDate: '2026-11-24T12:00:00.000Z',
     source: 'connect',
-    score: 95,
+    score: 89,
     youtubeUrl: '',
     pocketCastsUrl: 'https://pca.st/episode/9bec2fc1-82a3-47ba-85cf-bc8d4afaec5b',
     pocketCastsScope: 'episode',
@@ -362,7 +382,7 @@ const CURATED_STANDOUTS = [
     durationMin: 147,
     pubDate: '2026-09-10T12:00:00.000Z',
     source: 'connect',
-    score: 94,
+    score: 87,
     youtubeUrl: 'https://www.youtube.com/watch?v=VHUrdELKjDw',
     pocketCastsUrl: 'https://pca.st/episode/9759315e-1a5e-47b9-8f33-ab3b2242ca24',
     pocketCastsScope: 'episode',
@@ -384,12 +404,15 @@ async function run() {
   const picks = [...CURATED_STANDOUTS];
   const now = Date.now();
   const DAY_MS = 86400 * 1000;
+  let okFeedCount = 0;
+  let livePicksCount = 0;
 
   for (const { show, res } of feedResults) {
     if (!res.ok) {
       console.log(`  [skip] ${show.title}: ${res.error || res.status}`);
       continue;
     }
+    okFeedCount++;
     const ytVids = ytByShow.get(show.id) || [];
     const pcInfo = pcByShow.get(show.id) || { pcUuid: show.pcUuid || '', episodes: [] };
     console.log(`  [ok] ${show.title}: ${res.episodes.length} eps, ${ytVids.length} YT, ${pcInfo.episodes.length} PC`);
@@ -413,6 +436,7 @@ async function run() {
         'game-designer', 'acquired', 'dwarkesh', 'darknet-diaries',
       ].includes(show.id);
 
+      // Strict token-backed YouTube matching (no date-only mis-pairing)
       const epTokens = cleanTokens(ep.title);
       let matchedYt = null;
       let bestOverlap = 0;
@@ -422,8 +446,7 @@ async function run() {
         let overlap = 0;
         for (const t of epTokens) if (v.tokens.has(t)) overlap++;
         const dateDiff = Number.isFinite(epTime) && Number.isFinite(v.publishedMs) ? Math.abs(epTime - v.publishedMs) : Infinity;
-        const near5d = dateDiff <= 5 * DAY_MS;
-        const qualifies = overlap >= 2 || (overlap >= 1 && near5d);
+        const qualifies = overlap >= 2 || (overlap >= 1 && dateDiff <= 3 * DAY_MS);
         if (!qualifies) continue;
         if (overlap > bestOverlap || (overlap === bestOverlap && dateDiff < bestDateDiff)) {
           bestOverlap = overlap;
@@ -431,24 +454,17 @@ async function run() {
           matchedYt = v;
         }
       }
-      // Unique 48-hour date fallback for heavily A/B-tested YouTube titles
-      if (!matchedYt && Number.isFinite(epTime)) {
-        const close = ytVids
-          .filter((v) => !usedYtIds.has(v.videoId) && Number.isFinite(v.publishedMs) && Math.abs(epTime - v.publishedMs) <= 48 * 3600 * 1000)
-          .sort((a, b) => Math.abs(epTime - a.publishedMs) - Math.abs(epTime - b.publishedMs));
-        if (close.length === 1) matchedYt = close[0];
-      }
       if (matchedYt) usedYtIds.add(matchedYt.videoId);
 
       const isOutlier = Boolean(matchedYt && matchedYt.multiplier >= 1.7 && matchedYt.views >= 15000);
       if (ageDays > 180 && !isOutlier && !isRareDropShow) continue;
-      if (ageDays > 120 && !isOutlier && !isRareDropShow) continue;
 
       const isSpear = isConnectFeed || SPEAR_RE.test(blob) || isRareDropShow || Boolean(show.outside);
       if (!isOutlier && !isSpear) continue;
 
       const lane = isConnectFeed ? 'connect' : classifyLane(blob);
-      let score = 52 + show.weight;
+      // Continuous 40-98 score spread (eliminates flat 99 ties)
+      let score = 35 + show.weight;
       let badge =
         lane === 'connect'
           ? 'Connect & Communicate'
@@ -460,17 +476,21 @@ async function run() {
       const whyParts = [];
 
       if (isOutlier) {
-        score += Math.min(24, Math.round(matchedYt.multiplier * 6));
+        score += Math.min(20, Math.round(Math.log2(Math.max(1, matchedYt.multiplier)) * 10));
         badge = show.outside
-          ? `${matchedYt.multiplier}x Outlier · Outside Bubble`
-          : `${matchedYt.multiplier}x Outlier (${formatViews(matchedYt.views)} views)`;
-        whyParts.push(`${matchedYt.multiplier}x this show's normal YouTube views (${formatViews(matchedYt.views)}).`);
+          ? `${matchedYt.multiplier}x Velocity · Outside Bubble`
+          : `${matchedYt.multiplier}x Velocity (${formatViews(matchedYt.views)} views)`;
+        whyParts.push(`${matchedYt.multiplier}x this show's normal daily YouTube pace (${formatViews(matchedYt.views)} views).`);
       }
 
-      if (show.outside) score += 6;
-      if (isConnectFeed || SPEAR_RE.test(blob)) score += 10;
-      if (ageDays <= 14) score += 3;
-      if (ep.durationSec && ep.durationSec >= 5400) score += 3;
+      if (show.outside) score += 7;
+      if (isConnectFeed || SPEAR_RE.test(blob)) score += 6;
+      if (ageDays <= 14) score += 4;
+      else if (ageDays <= 45) score += 2;
+      else if (ageDays > 240) score -= 12;
+      else if (ageDays > 120) score -= 6;
+
+      score = Math.max(40, Math.min(98, Math.round(score)));
 
       const summary = ep.description ? ep.description.slice(0, 170).trim() : '';
       const why = whyParts.length ? `${whyParts[0]} ${summary}` : summary;
@@ -483,6 +503,7 @@ async function run() {
           : '';
       const pocketCastsScope = matchedPc ? 'episode' : 'podcast';
 
+      livePicksCount++;
       picks.push({
         id: ep.id,
         showTitle: show.title,
@@ -494,7 +515,7 @@ async function run() {
         durationMin: ep.durationSec ? Math.round(ep.durationSec / 60) : null,
         pubDate: ep.pubDate,
         source: isOutlier ? 'outlier' : lane === 'connect' ? 'connect' : 'favorite',
-        score: Math.min(99, Math.round(score)),
+        score,
         audioUrl: ep.audioUrl || '',
         youtubeUrl: matchedYt ? `https://www.youtube.com/watch?v=${matchedYt.videoId}` : '',
         pocketCastsUrl,
@@ -505,24 +526,34 @@ async function run() {
     }
   }
 
-  // Cap everyday OPML shows at 1 slot (outside shows at 2 unless overridden) so new minds dominate
+  // Fail loudly instead of silently committing stale hardcoded picks on Sunday
+  if (okFeedCount < 3 || livePicksCount === 0) {
+    console.error(`ABORT: Only ${okFeedCount} feeds succeeded and ${livePicksCount} live picks matched. Leaving episodes.json unchanged.`);
+    process.exit(1);
+  }
+
+  // Round-robin show diversity: Round 1 picks 1 per show so top 15+ come from distinct shows;
+  // Round 2 fills remaining slots up to each show's cap.
   const perShowCap = new Map();
   for (const s of CORE_FEEDS) {
     perShowCap.set(s.title, s.maxPerShow ?? (s.outside ? 2 : 1));
   }
-  picks.sort((a, b) => b.score - a.score);
+  picks.sort((a, b) => b.score - a.score || (Date.parse(b.pubDate || 0) || 0) - (Date.parse(a.pubDate || 0) || 0));
+
   const diverse = [];
   const perShow = new Map();
   const seenUrls = new Set();
-  for (const p of picks) {
-    if (p.pocketCastsUrl && seenUrls.has(p.pocketCastsUrl)) continue;
-    const c = perShow.get(p.showTitle) || 0;
-    const maxForShow = perShowCap.get(p.showTitle) ?? (p.outside ? 2 : 1);
-    if (c >= maxForShow) continue;
-    perShow.set(p.showTitle, c + 1);
-    if (p.pocketCastsUrl) seenUrls.add(p.pocketCastsUrl);
-    diverse.push(p);
-    if (diverse.length >= 24) break;
+  for (let round = 1; round <= 3 && diverse.length < 24; round++) {
+    for (const p of picks) {
+      if (diverse.length >= 24) break;
+      if (p.pocketCastsUrl && seenUrls.has(p.pocketCastsUrl)) continue;
+      const c = perShow.get(p.showTitle) || 0;
+      const maxForShow = perShowCap.get(p.showTitle) ?? (p.outside ? 2 : 1);
+      if (c >= round || c >= maxForShow) continue;
+      perShow.set(p.showTitle, c + 1);
+      if (p.pocketCastsUrl) seenUrls.add(p.pocketCastsUrl);
+      diverse.push(p);
+    }
   }
 
   const payload = {
