@@ -48,9 +48,8 @@
 
     header {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -68,11 +67,12 @@
     }
 
     .seg {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       background: var(--card);
       padding: 3px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
 
@@ -80,16 +80,36 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 7px 11px;
-      border-radius: 8px;
+      padding: 8px 6px;
+      border-radius: 9px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .seg button.active {
       background: var(--card-2);
       color: var(--text);
+    }
+
+    .search-wrap {
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue);
     }
 
     .filter-strip {
@@ -182,14 +202,14 @@
       color: var(--coral);
     }
 
-    .badge.award {
+    .badge.award, .badge.connect {
       background: var(--emerald-bg);
       color: var(--emerald);
     }
 
-    .badge.connect {
-      background: var(--emerald-bg);
-      color: var(--emerald);
+    .badge.heard-tag {
+      background: var(--blue-bg);
+      color: var(--blue);
     }
 
     .show-name {
@@ -227,6 +247,7 @@
     .actions-secondary {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -259,10 +280,118 @@
 
     .btn-sub {
       flex: 1;
+      min-width: 78px;
       padding: 8px 10px;
       font-size: 12px;
       color: var(--muted);
       background: transparent;
+    }
+
+    .btn-card {
+      background: var(--emerald-bg);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--emerald);
+    }
+
+    .takeaways-box {
+      background: #0f141f;
+      border: 1px solid #263349;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .takeaways-head {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+    }
+
+    .takeaways-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.42;
+    }
+
+    .clips-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clip-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .clip-ts {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 11px;
+      color: var(--amber);
+      background: var(--amber-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .note-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .note-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .note-saved {
+      color: var(--emerald);
+      font-size: 11px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .note-saved.show { opacity: 1; }
+
+    .note-input {
+      width: 100%;
+      min-height: 58px;
+      resize: vertical;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    .note-input:focus {
+      border-color: var(--emerald);
     }
 
     .more-wrap {
@@ -313,14 +442,16 @@
         <button id="tabPicks" class="active">Picks</button>
         <button id="tabSaved">Saved <span id="savedCount">0</span></button>
         <button id="tabHeard">Heard</button>
+        <button id="tabCards">Cards <span id="cardsCount">0</span></button>
       </div>
     </header>
 
     <div id="filtersWrap">
       <div class="filter-strip" id="laneStrip">
         <button class="chip active" data-lane="all">All Biggies</button>
+        <button class="chip" data-lane="outside">Outside Bubble</button>
         <button class="chip" data-lane="connect">Connect &amp; Communicate</button>
-        <button class="chip" data-lane="outlier">Outliers (2x+)</button>
+        <button class="chip" data-lane="outlier">Outliers (1.7x+)</button>
         <button class="chip" data-lane="craft">Masters &amp; Creators</button>
         <button class="chip" data-lane="frontier">Frontier &amp; Reality</button>
         <button class="chip" data-lane="stories">Wild Stories</button>
@@ -332,6 +463,10 @@
         <button class="chip len" data-len="mid">1 to 2h</button>
         <button class="chip len" data-len="long">2h+ Deep Dive</button>
       </div>
+    </div>
+
+    <div id="searchWrap" class="search-wrap hidden">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search titles, shows, takeaways, or your notes..." />
     </div>
 
     <div id="cards" class="cards"></div>
@@ -347,17 +482,34 @@
   <script>
     const LS_SAVED = 'podscout_saved_v1';
     const LS_HEARD = 'podscout_heard_v1';
+    const LS_ARCHIVE = 'podscout_archive_v1';
+    const LS_NOTES = 'podscout_notes_v1';
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
 
     const state = {
       picks: [],
+      bangCards: [],
       asOf: null,
       tab: 'picks',
       lane: 'all',
       len: 'all',
+      search: '',
       limit: 3,
       snoozed: new Set(),
-      saved: new Set(JSON.parse(localStorage.getItem(LS_SAVED) || '[]')),
-      heard: new Set(JSON.parse(localStorage.getItem(LS_HEARD) || '[]')),
+      openDrawers: new Set(),
+      closedInCards: new Set(),
+      saved: new Set(loadJson(LS_SAVED, [])),
+      heard: new Set(loadJson(LS_HEARD, [])),
+      archive: loadJson(LS_ARCHIVE, {}),
+      notes: loadJson(LS_NOTES, {}),
     };
 
     const $ = (id) => document.getElementById(id);
@@ -384,7 +536,7 @@
     function fmtDate(iso) {
       if (!iso) return '';
       const d = new Date(iso);
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
 
     const isMobileOrStandalone =
@@ -399,20 +551,121 @@
     function saveLocal() {
       localStorage.setItem(LS_SAVED, JSON.stringify([...state.saved]));
       localStorage.setItem(LS_HEARD, JSON.stringify([...state.heard]));
+      localStorage.setItem(LS_ARCHIVE, JSON.stringify(state.archive));
+      localStorage.setItem(LS_NOTES, JSON.stringify(state.notes));
+    }
+
+    function archiveEpisode(ep) {
+      if (!ep || !ep.id) return;
+      state.archive[ep.id] = {
+        id: ep.id,
+        showTitle: ep.showTitle || '',
+        title: ep.title || '',
+        lane: ep.lane || '',
+        badge: ep.badge || '',
+        why: ep.why || '',
+        durationMin: ep.durationMin || null,
+        pubDate: ep.pubDate || '',
+        source: ep.source || '',
+        youtubeUrl: ep.youtubeUrl || '',
+        pocketCastsUrl: ep.pocketCastsUrl || '',
+        pocketCastsScope: ep.pocketCastsScope || 'episode',
+        image: ep.image || '',
+      };
+    }
+
+    function matchBangCard(ep) {
+      if (!ep) return null;
+      const byId = state.bangCards.find((c) => c.id === ep.id);
+      if (byId) return byId;
+      const hay = `${ep.showTitle || ''} ${ep.title || ''}`;
+      for (const c of state.bangCards) {
+        if (!c.match) continue;
+        try {
+          if (new RegExp(c.match, 'i').test(hay)) return c;
+        } catch {}
+      }
+      return null;
+    }
+
+    function enrichEpisode(ep) {
+      const card = matchBangCard(ep);
+      if (!card) return ep;
+      return {
+        ...ep,
+        takeaways: ep.takeaways && ep.takeaways.length ? ep.takeaways : card.takeaways || [],
+        clips: ep.clips && ep.clips.length ? ep.clips : card.clips || [],
+        image: ep.image || card.image || '',
+      };
+    }
+
+    function allKnownEpisodes() {
+      const map = new Map();
+      // 1. Archive (oldest retained snapshots)
+      for (const ep of Object.values(state.archive)) {
+        if (ep && ep.id) map.set(ep.id, ep);
+      }
+      // 2. Permanent Bang Cards (always retained regardless of Sunday refresh or Heard status)
+      for (const c of state.bangCards) {
+        if (c && c.id) {
+          const prev = map.get(c.id) || {};
+          map.set(c.id, { ...prev, ...c });
+        }
+      }
+      // 3. Live picks (freshest metadata)
+      for (const p of state.picks) {
+        if (p && p.id) {
+          const prev = map.get(p.id) || {};
+          map.set(p.id, { ...prev, ...p });
+        }
+      }
+      return [...map.values()].map(enrichEpisode);
+    }
+
+    function findEpisode(id) {
+      return allKnownEpisodes().find((e) => e.id === id) || null;
+    }
+
+    function matchesSearch(ep, q) {
+      if (!q) return true;
+      const note = state.notes[ep.id] || '';
+      const hay = [
+        ep.title,
+        ep.showTitle,
+        ep.why,
+        ...(ep.takeaways || []),
+        note,
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    }
+
+    function cardEntries() {
+      const all = allKnownEpisodes();
+      const q = state.search.trim().toLowerCase();
+      return all.filter((ep) => {
+        const hasTakeaways = Array.isArray(ep.takeaways) && ep.takeaways.length > 0;
+        const hasNote = Boolean((state.notes[ep.id] || '').trim());
+        return (hasTakeaways || hasNote) && matchesSearch(ep, q);
+      });
     }
 
     function filteredPicks() {
+      const q = state.search.trim().toLowerCase();
       if (state.tab === 'saved') {
-        return state.picks.filter((p) => state.saved.has(p.id));
+        return allKnownEpisodes().filter((p) => state.saved.has(p.id) && matchesSearch(p, q));
       }
       if (state.tab === 'heard') {
-        return state.picks.filter((p) => state.heard.has(p.id));
+        return allKnownEpisodes().filter((p) => state.heard.has(p.id) && matchesSearch(p, q));
       }
-      return state.picks.filter((p) => {
+      if (state.tab === 'cards') {
+        return cardEntries();
+      }
+      return state.picks.map(enrichEpisode).filter((p) => {
         if (state.heard.has(p.id) || state.snoozed.has(p.id)) return false;
-        if (state.lane === 'outlier' && p.source !== 'outlier') return false;
+        if (state.lane === 'outside' && !p.outside) return false;
+        else if (state.lane === 'outlier' && p.source !== 'outlier') return false;
         else if (state.lane === 'award' && p.source !== 'award' && p.source !== 'buzz') return false;
-        else if (!['all', 'outlier', 'award'].includes(state.lane) && p.lane !== state.lane) return false;
+        else if (!['all', 'outside', 'outlier', 'award'].includes(state.lane) && p.lane !== state.lane) return false;
 
         const m = p.durationMin || 60;
         if (state.len === 'short' && m >= 60) return false;
@@ -422,30 +675,50 @@
       });
     }
 
+    function isDrawerOpen(id) {
+      if (state.tab === 'cards') return !state.closedInCards.has(id);
+      return state.openDrawers.has(id);
+    }
+
     function render() {
       $('savedCount').textContent = state.saved.size;
+      const totalCards = allKnownEpisodes().filter((ep) => {
+        const hasTakeaways = Array.isArray(ep.takeaways) && ep.takeaways.length > 0;
+        const hasNote = Boolean((state.notes[ep.id] || '').trim());
+        return hasTakeaways || hasNote;
+      }).length;
+      $('cardsCount').textContent = totalCards;
+
       $('tabPicks').classList.toggle('active', state.tab === 'picks');
       $('tabSaved').classList.toggle('active', state.tab === 'saved');
       $('tabHeard').classList.toggle('active', state.tab === 'heard');
+      $('tabCards').classList.toggle('active', state.tab === 'cards');
       $('filtersWrap').classList.toggle('hidden', state.tab !== 'picks');
+      $('searchWrap').classList.toggle('hidden', state.tab === 'picks');
 
       const list = filteredPicks();
       const visible = state.tab === 'picks' ? list.slice(0, state.limit) : list;
       const fallback = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#1b2130"/><circle cx="32" cy="32" r="14" fill="#f59e0b"/></svg>');
 
       if (!visible.length) {
-        $('cards').innerHTML = `<div class="empty">${
+        const msg =
           state.tab === 'saved'
-            ? 'No saved episodes yet. Tap Save on any pick to keep it here.'
+            ? (state.search ? 'No saved episodes match that search.' : 'No saved episodes yet. Tap Save on any pick to keep it forever.')
             : state.tab === 'heard'
-              ? 'Nothing marked heard yet.'
-              : 'No episodes match these filters. Try widening length or lane.'
-        }</div>`;
+              ? (state.search ? 'No heard episodes match that search.' : 'Nothing marked heard yet.')
+              : state.tab === 'cards'
+                ? (state.search ? 'No Bang Cards or notes match that search.' : 'No Bang Cards yet.')
+                : 'No episodes match these filters. Try widening length or lane.';
+        $('cards').innerHTML = `<div class="empty">${msg}</div>`;
       } else {
         $('cards').innerHTML = visible
           .map((p) => {
             const isSaved = state.saved.has(p.id);
             const isHeard = state.heard.has(p.id);
+            const takeaways = Array.isArray(p.takeaways) ? p.takeaways : [];
+            const clips = Array.isArray(p.clips) ? p.clips : [];
+            const noteVal = state.notes[p.id] || '';
+            const open = isDrawerOpen(p.id);
             const badgeCls =
               p.source === 'outlier'
                 ? 'badge outlier'
@@ -457,13 +730,18 @@
             const pcHref = pcUrl(p);
             const pcAttrs = isMobileOrStandalone ? '' : ' target="_blank" rel="noopener"';
             const pcLabel = p.pocketCastsScope === 'podcast' ? 'Open Show in Pocket Casts' : 'Open in Pocket Casts';
+            const drawerBtnLabel = takeaways.length
+              ? (open ? 'Hide Takeaways' : `Takeaways (${takeaways.length})`)
+              : (open ? 'Hide Note' : (noteVal.trim() ? 'My Note' : '+ Note'));
+
             return `
               <article class="card">
                 <div class="card-top">
                   <img class="art" src="${esc(p.image || fallback)}" alt="" loading="lazy" onerror="this.src='${fallback}'" />
                   <div class="meta">
                     <div class="badge-row">
-                      <span class="${badgeCls}">${esc(p.badge)}</span>
+                      <span class="${badgeCls}">${esc(p.badge || 'Pick')}</span>
+                      ${state.tab === 'cards' && isHeard ? '<span class="badge heard-tag">Heard</span>' : ''}
                     </div>
                     <div class="show-name">${esc(p.showTitle)}</div>
                     <h2 class="ep-title">${esc(p.title)}</h2>
@@ -484,11 +762,45 @@
                   }
                 </div>
                 <div class="actions-secondary">
-                  ${p.bangCardUrl ? `<a class="btn btn-sub" href="${esc(p.bangCardUrl)}" target="_blank" rel="noopener">2-Min Bang Card</a>` : ''}
+                  <button class="btn btn-sub ${takeaways.length ? 'btn-card' : ''}" data-act="drawer" data-id="${esc(p.id)}">${drawerBtnLabel}</button>
                   ${p.youtubeUrl ? `<button class="btn btn-sub ${isSaved ? 'btn-saved' : ''}" data-act="save" data-id="${esc(p.id)}">${isSaved ? 'Saved' : 'Save'}</button>` : ''}
                   <button class="btn btn-sub" data-act="heard" data-id="${esc(p.id)}">${isHeard ? 'Undo Heard' : 'Heard It'}</button>
                   ${state.tab === 'picks' ? `<button class="btn btn-sub" data-act="snooze" data-id="${esc(p.id)}">Not Today</button>` : ''}
                 </div>
+                ${
+                  open
+                    ? `
+                      <div class="takeaways-box">
+                        ${
+                          takeaways.length
+                            ? `
+                              <div class="takeaways-head">Key Takeaways</div>
+                              <ol class="takeaways-list">
+                                ${takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}
+                              </ol>
+                            `
+                            : ''
+                        }
+                        ${
+                          clips.length
+                            ? `
+                              <div class="clips-wrap">
+                                ${clips.map((c) => `<a class="clip-pill" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="clip-ts">${esc(c.ts)}</span><span>${esc(c.label)}</span></a>`).join('')}
+                              </div>
+                            `
+                            : ''
+                        }
+                        <div class="note-wrap">
+                          <div class="note-label-row">
+                            <span>My takeaway note (kept permanently)</span>
+                            <span class="note-saved" id="ns-${esc(p.id)}">Saved</span>
+                          </div>
+                          <textarea class="note-input" data-note-id="${esc(p.id)}" placeholder="Add your 1-line takeaway after listening...">${esc(noteVal)}</textarea>
+                        </div>
+                      </div>
+                    `
+                    : ''
+                }
               </article>
             `;
           })
@@ -506,6 +818,12 @@
     $('tabPicks').onclick = () => { state.tab = 'picks'; render(); };
     $('tabSaved').onclick = () => { state.tab = 'saved'; render(); };
     $('tabHeard').onclick = () => { state.tab = 'heard'; render(); };
+    $('tabCards').onclick = () => { state.tab = 'cards'; render(); };
+
+    $('searchInput').oninput = (e) => {
+      state.search = e.target.value || '';
+      render();
+    };
 
     $('laneStrip').onclick = (e) => {
       const b = e.target.closest('.chip');
@@ -532,13 +850,38 @@
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const { act, id } = btn.dataset;
+      const ep = findEpisode(id);
+      if (act === 'drawer') {
+        if (state.tab === 'cards') {
+          if (state.closedInCards.has(id)) state.closedInCards.delete(id);
+          else state.closedInCards.add(id);
+        } else {
+          if (state.openDrawers.has(id)) state.openDrawers.delete(id);
+          else state.openDrawers.add(id);
+        }
+        render();
+        return;
+      }
       if (act === 'save') {
-        if (state.saved.has(id)) { state.saved.delete(id); toast('Removed from Saved'); }
-        else { state.saved.add(id); toast('Saved to phone'); }
+        if (state.saved.has(id)) {
+          state.saved.delete(id);
+          toast('Removed from Saved');
+        } else {
+          state.saved.add(id);
+          archiveEpisode(ep);
+          toast('Saved permanently to phone');
+        }
         saveLocal();
       } else if (act === 'heard') {
-        if (state.heard.has(id)) { state.heard.delete(id); toast('Moved back to Picks'); }
-        else { state.heard.add(id); state.saved.delete(id); toast('Marked Heard'); }
+        if (state.heard.has(id)) {
+          state.heard.delete(id);
+          toast('Moved back to Picks');
+        } else {
+          state.heard.add(id);
+          state.saved.delete(id);
+          archiveEpisode(ep);
+          toast('Marked Heard (kept in Heard & Cards)');
+        }
         saveLocal();
       } else if (act === 'snooze') {
         state.snoozed.add(id);
@@ -547,12 +890,51 @@
       render();
     };
 
-    fetch('./episodes.json', { cache: 'no-cache' })
-      .then((r) => r.json())
-      .then((data) => {
-        state.picks = data.picks || [];
-        state.asOf = data.asOf;
-        $('asOf').textContent = `Mind-expanding picks · as of ${fmtDate(data.asOf)}`;
+    $('cards').addEventListener('input', (e) => {
+      const ta = e.target.closest('[data-note-id]');
+      if (!ta) return;
+      const id = ta.dataset.noteId;
+      const val = ta.value;
+      if (val.trim()) {
+        state.notes[id] = val;
+        archiveEpisode(findEpisode(id));
+      } else {
+        delete state.notes[id];
+      }
+      saveLocal();
+      const indicator = $('ns-' + id);
+      if (indicator) {
+        indicator.classList.add('show');
+        clearTimeout(indicator._t);
+        indicator._t = setTimeout(() => indicator.classList.remove('show'), 1400);
+      }
+      // Update Cards tab count live without losing textarea focus
+      const totalCards = allKnownEpisodes().filter((ep) => {
+        const hasTakeaways = Array.isArray(ep.takeaways) && ep.takeaways.length > 0;
+        const hasNote = Boolean((state.notes[ep.id] || '').trim());
+        return hasTakeaways || hasNote;
+      }).length;
+      $('cardsCount').textContent = totalCards;
+    });
+
+    Promise.all([
+      fetch('./episodes.json', { cache: 'no-cache' }).then((r) => r.json()),
+      fetch('./bang-cards.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { cards: [] })).catch(() => ({ cards: [] })),
+    ])
+      .then(([epData, cardData]) => {
+        state.picks = epData.picks || [];
+        state.asOf = epData.asOf;
+        state.bangCards = cardData.cards || [];
+        // Keep archive fresh if any saved/heard item currently appears in picks/cards
+        let changed = false;
+        for (const id of new Set([...state.saved, ...state.heard, ...Object.keys(state.notes)])) {
+          if (!state.archive[id]) {
+            const ep = findEpisode(id);
+            if (ep) { archiveEpisode(ep); changed = true; }
+          }
+        }
+        if (changed) saveLocal();
+        $('asOf').textContent = `Mind-expanding picks · as of ${fmtDate(epData.asOf)}`;
         render();
       })
       .catch(() => {

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-29",
+  "cards": [
+    {
+      "id": "curated-modernwisdom-duhigg",
+      "match": "charles duhigg|supercommunicator",
+      "showTitle": "Modern Wisdom",
+      "title": "EP 909: The Secret Habits Of Supercommunicators (Charles Duhigg)",
+      "lane": "connect",
+      "badge": "Bang Card",
+      "why": "Author of Supercommunicators breaks down the 3 hidden conversation modes (Practical, Emotional, Social) and why matching mode unlocks instant trust.",
+      "durationMin": 73,
+      "pubDate": "2025-03-01T12:00:00.000Z",
+      "source": "connect",
+      "pocketCastsUrl": "https://pca.st/episode/e0c6c318-534a-4862-bcbe-880db8c11690",
+      "pocketCastsScope": "episode",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lg48Bi9DA54",
+      "image": "https://megaphone-images.spotifycdn.com/podcasts/a62f84c0-f8b6-11ed-a4fc-fb9e7841d45b/image/76ed638554a4be965517200d1cd5f30d.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+      "takeaways": [
+        "Every conversation is secretly one of 3 modes: Practical (solve it), Emotional (feel it), or Social (who are we). Disconnect happens when two people are in different modes.",
+        "Matching Principle: spot their mode before guiding. Never answer an emotional moment with a cold fix-it checklist.",
+        "Neural Entrainment: real connection physically syncs brain activity, breathing, and pacing. Match their emotional energy first.",
+        "NASA Laugh Test: matching an interviewer's emotional cues beat IQ for predicting which astronauts trusted each other in space.",
+        "Deep Questions + Looping: ask about values and feelings instead of dry facts, repeat back in your own words, then ask 'Did I get that right?'"
+      ],
+      "clips": [
+        { "ts": "13m", "label": "Full 13-min TEDxManchester talk", "url": "https://www.youtube.com/watch?v=lg48Bi9DA54" },
+        { "ts": "73m", "label": "Full Modern Wisdom EP 909 in Pocket Casts", "url": "https://pca.st/episode/e0c6c318-534a-4862-bcbe-880db8c11690" }
+      ]
+    },
+    {
+      "id": "curated-doac-chase-hughes",
+      "match": "chase hughes",
+      "showTitle": "The Diary Of A CEO",
+      "title": "Chase Hughes: How To Relate, Read Rooms, and Influence Without Manipulation",
+      "lane": "connect",
+      "badge": "Bang Card",
+      "why": "2-hour behavioral profiler interview distilled to 5 unforgettable human truths (dark-psychology hype and DMT tangent stripped out).",
+      "durationMin": 116,
+      "pubDate": "2026-03-19T12:00:00.000Z",
+      "source": "connect",
+      "pocketCastsUrl": "https://pca.st/episode/19f7fc55-6332-4910-9dfc-1eb6efd628fe",
+      "pocketCastsScope": "episode",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9uSXOr-AdAU",
+      "image": "https://assets.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/podcasts/xmsftuzjjykcmqwolaqn6mdn/cs9v0tiwz4lv6yfo3vt6q6dx.png",
+      "takeaways": [
+        "Context beats survival instinct: in the 1979 UK restaurant fire, guests waited to pay their check. Gently name stiff room scripts in the first 30 seconds so both people can be real.",
+        "Two LEGOs trick: lay two familiar facts side by side and pause. When someone connects the dots themselves, they feel clever and own the idea.",
+        "Drop aiming flattery: stop saying 'I can tell you are the kind of person who...' Make observations about the world or respected groups instead.",
+        "Childhood Triangle: most adult defensiveness is an 8-year-old running a Safety, Friends, or Rewards script. Two ego-killers: 'I am not special' and 'I am okay if I am not always understood.'",
+        "Number one human skill in an AI world: make people feel heard without pushing and seen without judgment."
+      ],
+      "clips": [
+        { "ts": "08:28", "label": "Break unspoken social scripts", "url": "https://www.youtube.com/watch?v=9uSXOr-AdAU&t=508s" },
+        { "ts": "10:51", "label": "PCP model + 1979 restaurant fire", "url": "https://www.youtube.com/watch?v=9uSXOr-AdAU&t=651s" },
+        { "ts": "1:04:00", "label": "The Two LEGOs trick", "url": "https://www.youtube.com/watch?v=9uSXOr-AdAU&t=3840s" },
+        { "ts": "1:42:41", "label": "Feeling heard and seen in an AI world", "url": "https://www.youtube.com/watch?v=9uSXOr-AdAU&t=6161s" }
+      ]
+    }
+  ]
+}

@@ -7,30 +7,38 @@ import { decodeXmlEntities } from './lib/opml.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = path.join(__dirname, 'episodes.json');
 
-// Tip-of-the-spear shows from Kyle's OPML: singular minds, creators, frontier science, deep history
+// Shows split between Kyle's everyday OPML (capped at 1 slot) and outside-bubble discovery shows
 const CORE_FEEDS = [
-  { id: 'tim-ferriss', title: 'The Tim Ferriss Show', weight: 24, feedUrl: 'https://rss.art19.com/tim-ferriss-show', pcUuid: '046f9e00-a81a-0131-c656-723c91aeae46', ytChannelId: 'UCznv7Vf9nBdJYvBagFdAHWw' },
-  { id: 'tetragrammaton', title: 'Tetragrammaton with Rick Rubin', weight: 26, feedUrl: 'https://feeds.megaphone.fm/tetragrammaton', pcUuid: 'ad6a6840-8f1b-013b-f30a-0acc26574db2' },
-  { id: 'rich-roll', title: 'The Rich Roll Podcast', weight: 20, feedUrl: 'https://feeds.megaphone.fm/the-rich-roll-podcast', pcUuid: 'cf71a310-1cbf-0130-c1d4-723c91aeae46' },
-  { id: 'moonshots', title: 'Moonshots with Peter Diamandis', weight: 22, feedUrl: 'https://feeds.megaphone.fm/DVVTS2890392624', pcUuid: '82a3e000-26f8-013b-ef5a-0acc26574db2', ytChannelId: 'UCvJJ_dzjViJCoLf5uKUTwoA' },
-  { id: 'rogan', title: 'The Joe Rogan Experience', weight: 14, feedUrl: 'https://feeds.megaphone.fm/GLT1412515089', pcUuid: '873e7420-042d-012e-f9a4-00163e1b201c', ytChannelId: 'UCzQUP1qoWDoEbmsQxvdjxgQ' },
+  // Everyday OPML shows (only break in with genuine outliers or singular-mind guests)
+  { id: 'tim-ferriss', title: 'The Tim Ferriss Show', weight: 16, feedUrl: 'https://rss.art19.com/tim-ferriss-show', pcUuid: '046f9e00-a81a-0131-c656-723c91aeae46', ytChannelId: 'UCznv7Vf9nBdJYvBagFdAHWw' },
+  { id: 'tetragrammaton', title: 'Tetragrammaton with Rick Rubin', weight: 18, feedUrl: 'https://feeds.megaphone.fm/tetragrammaton', pcUuid: 'ad6a6840-8f1b-013b-f30a-0acc26574db2' },
+  { id: 'rich-roll', title: 'The Rich Roll Podcast', weight: 15, feedUrl: 'https://feeds.megaphone.fm/the-rich-roll-podcast', pcUuid: 'cf71a310-1cbf-0130-c1d4-723c91aeae46', ytChannelId: 'UCpjlh0e319ksmoOD7bQFSiw' },
+  { id: 'moonshots', title: 'Moonshots with Peter Diamandis', weight: 16, feedUrl: 'https://feeds.megaphone.fm/DVVTS2890392624', pcUuid: '82a3e000-26f8-013b-ef5a-0acc26574db2', ytChannelId: 'UCvJJ_dzjViJCoLf5uKUTwoA' },
+  { id: 'rogan', title: 'The Joe Rogan Experience', weight: 10, feedUrl: 'https://feeds.megaphone.fm/GLT1412515089', pcUuid: '873e7420-042d-012e-f9a4-00163e1b201c', ytChannelId: 'UCzQUP1qoWDoEbmsQxvdjxgQ' },
   { id: 'huberman', title: 'Huberman Lab', weight: 14, feedUrl: 'https://feeds.megaphone.fm/hubermanlab', pcUuid: '395bad80-26fe-0139-32ce-0acc26574db2', ytChannelId: 'UC2D2CMWXMOVWx7giW1n3LIg' },
-  { id: 'game-designer', title: 'Think Like A Game Designer', weight: 22, feedUrl: 'https://api.substack.com/feed/podcast/1945614/s/82824.rss', pcUuid: '2f915160-018b-0137-f265-1d245fc5f9cf' },
-  { id: 'rest-is-science', title: 'The Rest Is Science', weight: 22, feedUrl: 'https://feeds.megaphone.fm/GLT6907573392', pcUuid: '5fd6d830-a697-013e-5600-025671e558a9' },
-  { id: 'big-brains', title: 'Big Brains', weight: 20, feedUrl: 'https://feeds.simplecast.com/4FF7CAnQ', pcUuid: '53e97960-1e4d-0136-c266-7d73a919276a' },
-  { id: 'hardcore-history', title: "Dan Carlin's Hardcore History", weight: 26, feedUrl: 'https://feeds.feedburner.com/dancarlin/history?format=xml', pcUuid: '3ec78c50-0d62-012e-fb9c-00163e1b201c' },
-  { id: 'fall-civ', title: 'Fall of Civilizations Podcast', weight: 26, feedUrl: 'https://anchor.fm/s/101adcf44/podcast/rss', pcUuid: '6b9669b0-ffd3-0136-324e-08b04944ede4' },
-  { id: '500-songs', title: 'A History of Rock Music in 500 Songs', weight: 22, feedUrl: 'https://500songs.com/feed/podcast/', pcUuid: 'afe3b050-a3d2-0136-7b93-27f978dac4db' },
-  { id: 'doac', title: 'The Diary Of A CEO', weight: 10, feedUrl: 'https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn', pcUuid: '25cff630-8e89-0135-9038-63f4b61a9224', ytChannelId: 'UCGq-a57w-aPwyi3pW7XLiHw' },
-  // Outside singular-mind shows not in Kyle's current Pocket Casts list
+  { id: 'game-designer', title: 'Think Like A Game Designer', weight: 16, feedUrl: 'https://api.substack.com/feed/podcast/1945614/s/82824.rss', pcUuid: '2f915160-018b-0137-f265-1d245fc5f9cf' },
+  { id: 'rest-is-science', title: 'The Rest Is Science', weight: 16, feedUrl: 'https://feeds.megaphone.fm/GLT6907573392', pcUuid: '5fd6d830-a697-013e-5600-025671e558a9' },
+  { id: 'big-brains', title: 'Big Brains', weight: 15, feedUrl: 'https://feeds.simplecast.com/4FF7CAnQ', pcUuid: '53e97960-1e4d-0136-c266-7d73a919276a' },
+  { id: 'hardcore-history', title: "Dan Carlin's Hardcore History", weight: 18, feedUrl: 'https://feeds.feedburner.com/dancarlin/history?format=xml', pcUuid: '3ec78c50-0d62-012e-fb9c-00163e1b201c' },
+  { id: 'fall-civ', title: 'Fall of Civilizations Podcast', weight: 18, feedUrl: 'https://anchor.fm/s/101adcf44/podcast/rss', pcUuid: '6b9669b0-ffd3-0136-324e-08b04944ede4' },
+  { id: '500-songs', title: 'A History of Rock Music in 500 Songs', weight: 16, feedUrl: 'https://500songs.com/feed/podcast/', pcUuid: 'afe3b050-a3d2-0136-7b93-27f978dac4db' },
+  { id: 'doac', title: 'The Diary Of A CEO', weight: 10, maxPerShow: 2, feedUrl: 'https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn', pcUuid: '25cff630-8e89-0135-9038-63f4b61a9224', ytChannelId: 'UCGq-a57w-aPwyi3pW7XLiHw' },
+  // Outside-your-bubble discovery shows
   { id: 'tyler-cowen', title: 'Conversations with Tyler', weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/137081/destinations/850607.xml', pcUuid: '359848b0-c0fe-0132-381c-0b39892d38e0' },
   { id: 'founders', title: 'Founders', weight: 24, outside: true, feedUrl: 'https://feeds.megaphone.fm/DSLLC6297708582', pcUuid: 'ae4a9160-7d9b-0134-9030-3327a14bcdba' },
-  { id: 'knowledge-project', title: 'The Knowledge Project', weight: 22, outside: true, feedUrl: 'https://feeds.megaphone.fm/FSMI7575968096', pcUuid: '693ab9f0-d0f0-0132-0356-059c869cc4eb' },
+  { id: 'knowledge-project', title: 'The Knowledge Project', weight: 23, outside: true, feedUrl: 'https://feeds.megaphone.fm/FSMI7575968096', pcUuid: '693ab9f0-d0f0-0132-0356-059c869cc4eb', ytChannelId: 'UCLtTf_uKt0Itd0NG7txrwXA' },
   { id: 'mindscape', title: "Sean Carroll's Mindscape", weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/604590/destinations/5264190.xml', pcUuid: 'effb1f10-6067-0136-4e65-69745d675bc7' },
-  // Communication & connection feeds (strictly filtered to luminaries / Connect lane)
-  { id: 'a-bit-of-optimism', title: 'A Bit of Optimism', weight: 22, connectOnly: true, feedUrl: 'https://rss2.flightcast.com/mbqbwjr8ssv2vt5jgwcv3w20.xml', pcUuid: 'f384cdb0-81cb-0138-ee1c-0acc26574db2' },
-  { id: 'jefferson-fisher', title: 'The Jefferson Fisher Podcast', weight: 26, connectOnly: true, maxPerShow: 1, feedUrl: 'https://feeds.megaphone.fm/jeffersonfisher', pcUuid: '059e2aa0-1845-013d-5dec-0acc26574db2' },
-  { id: 'modern-wisdom', title: 'Modern Wisdom', weight: 20, connectOnly: true, feedUrl: 'https://feeds.megaphone.fm/modernwisdom', pcUuid: '98d691a0-f31c-0135-c25e-7d73a919276a' },
+  { id: 'dwarkesh', title: 'Dwarkesh Podcast', weight: 26, outside: true, feedUrl: 'https://apple.dwarkesh-podcast.workers.dev/feed.rss', pcUuid: '6d554750-84ac-0138-ee2b-0acc26574db2', ytChannelId: 'UCXl4i9dYBrFOabk0xGmbkRA' },
+  { id: 'acquired', title: 'Acquired', weight: 25, outside: true, feedUrl: 'https://feeds.transistor.fm/acquired', pcUuid: 'eed80bc0-599b-0133-cb25-0d11918ab357', ytChannelId: 'UCyFqFYfTW2VoIQKylJ04Rtw' },
+  { id: 'darknet-diaries', title: 'Darknet Diaries', weight: 24, outside: true, feedUrl: 'https://podcast.darknetdiaries.com', pcUuid: '170a7610-948e-0135-9d21-5bb073f92b78', ytChannelId: 'UCMIqrmh2lMdzhlCPK5ahsAg' },
+  { id: 'hidden-brain', title: 'Hidden Brain', weight: 23, outside: true, feedUrl: 'https://feeds.simplecast.com/kwWc0lhf', pcUuid: '7868f900-21de-0133-2464-059c869cc4eb' },
+  { id: 'ologies', title: 'Ologies with Alie Ward', weight: 23, outside: true, feedUrl: 'https://feeds.simplecast.com/FO6kxYGj', pcUuid: 'eb7f8fa0-73d4-0135-9034-63f4b61a9224' },
+  // Outside-your-bubble communication & connection feeds (strictly filtered to Connect lane)
+  { id: 'esther-perel', title: 'Where Should We Begin? with Esther Perel', weight: 24, outside: true, connectOnly: true, maxPerShow: 1, feedUrl: 'https://feeds.megaphone.fm/ep-wswb', pcUuid: '7be8e0e0-1e33-0135-52f8-452518e2d253' },
+  { id: 'a-bit-of-optimism', title: 'A Bit of Optimism', weight: 22, outside: true, connectOnly: true, feedUrl: 'https://rss2.flightcast.com/mbqbwjr8ssv2vt5jgwcv3w20.xml', pcUuid: 'f384cdb0-81cb-0138-ee1c-0acc26574db2', ytChannelId: 'UCPmfPl-BsCd3wmE8i45LAoA' },
+  { id: 'jefferson-fisher', title: 'The Jefferson Fisher Podcast', weight: 26, outside: true, connectOnly: true, maxPerShow: 1, feedUrl: 'https://feeds.megaphone.fm/jeffersonfisher', pcUuid: '059e2aa0-1845-013d-5dec-0acc26574db2', ytChannelId: 'UCXjnpu6lK0HoUyOMh2ZBwhQ' },
+  { id: 'art-of-accomplishment', title: 'The Art of Accomplishment', weight: 25, outside: true, connectOnly: true, maxPerShow: 1, feedUrl: 'https://feeds.simplecast.com/zksImfUP', pcUuid: '01518cc0-3d01-0139-333d-0acc26574db2', ytChannelId: 'UCK3IN-E6f2bXdNFNOp7esOA' },
+  { id: 'modern-wisdom', title: 'Modern Wisdom', weight: 20, outside: true, connectOnly: true, feedUrl: 'https://feeds.megaphone.fm/modernwisdom', pcUuid: '98d691a0-f31c-0135-c25e-7d73a919276a', ytChannelId: 'UCIaH-gZIVC432YRjNVvnyCA' },
 ];
 
 // Hard blocklist: NO generic self-help/habits/optimization, NO doomer clickbait, NO ancient-world Rogan,
@@ -38,10 +46,10 @@ const CORE_FEEDS = [
 const BLOCK_RE = /\b(rewire your subconscious|small habits|how to be happy|morning routine|self-improvement|self-help|life coach|manifest|optimize your|productivity|how to get unstuck|dry january|plant-based nutrition|guide to|q&a with tim|essentials:|bitesize|most replayed moment|trailer|preview|bonus clip|world.{0,12}end|end of the world|collapse|meltdown|crash is coming|apocalypse|extinction|doomsday|ww3|world war|terrifying warning|deadly crisis|we are doomed|ancient (world|civilization|egypt|aliens|apocalypse)|atlantis|graham hancock|younger dryas|gobekli|pyramids? mystery|tyson fury|mma show|ufc|fight companion|boxing|gossip|feud|celebrity drama|ezra klein|new york times|the daily|deportations|schumer|democrats|republicans|trump vs|election|dating|love life|your 20s)\b/i;
 
 // Tip-of-the-spear signal: singular minds, creators, breakthroughs, frontier science, wild real stories
-const SPEAR_RE = /\b(breakthrough|single-day treatment|eliminated my anxiety|superintelligence|post-encryption|quantum|physics|cosmos|consciousness|jhana|power of now|case against reality|psychedelic|ibogaine|game design|magic: the gathering|video game|novelist|author|writer|filmmaker|director|musician|composer|architect|artist|inventor|fighter jet|695 mph|civilization|subjugation|world-building|originality|eckhart tolle|henry shukman|alain de botton|jon batiste|kegan gill|jonathan downar|donald hoffman|ken burns|sebastian junger|rick rubin|craig mod|pierce brown|dave friedberg|dario amodei|jason fried|charles duhigg|supercommunicators?|chris voss|tactical empathy|hostage negotiator|chase hughes|vanessa van edwards|jefferson fisher|terry real|arthur brooks|robert cialdini|esther perel|brene brown|hard conversations|social scripts|body language|human behavior)\b/i;
+const SPEAR_RE = /\b(breakthrough|single-day treatment|eliminated my anxiety|superintelligence|post-encryption|quantum|physics|cosmos|consciousness|jhana|power of now|case against reality|psychedelic|ibogaine|game design|magic: the gathering|video game|novelist|author|writer|filmmaker|director|musician|composer|architect|artist|inventor|fighter jet|695 mph|civilization|subjugation|world-building|originality|eckhart tolle|henry shukman|alain de botton|jon batiste|kegan gill|jonathan downar|donald hoffman|ken burns|sebastian junger|rick rubin|craig mod|pierce brown|dave friedberg|dario amodei|jason fried|charles duhigg|supercommunicators?|chris voss|tactical empathy|hostage negotiator|chase hughes|vanessa van edwards|jefferson fisher|terry real|arthur brooks|robert cialdini|esther perel|brene brown|joe hudson|art of accomplishment|emotional clarity|hard conversations|social scripts|body language|human behavior)\b/i;
 
 const LANE_PATTERNS = {
-  connect: /\b(charles duhigg|supercommunicators?|chris voss|tactical empathy|hostage negotiator|chase hughes|vanessa van edwards|jefferson fisher|terry real|arthur brooks|robert cialdini|esther perel|brene brown|alain de botton|hard conversations|deep connection|relational|human behavior|persuasion|social scripts|body language|negotiation)\b/i,
+  connect: /\b(charles duhigg|supercommunicators?|chris voss|tactical empathy|hostage negotiator|chase hughes|vanessa van edwards|jefferson fisher|terry real|arthur brooks|robert cialdini|esther perel|brene brown|joe hudson|art of accomplishment|emotional clarity|alain de botton|hard conversations|deep connection|relational|human behavior|persuasion|social scripts|body language|negotiation)\b/i,
   frontier: /\b(breakthrough|single-day treatment|quantum|physics|cosmos|consciousness|jhana|power of now|reality|psychedelic|ibogaine|superintelligence|post-encryption|neuroscience|brain|science|ai|encryption|uap|ufo|eckhart tolle|henry shukman|jonathan downar|dario amodei|dave friedberg)\b/i,
   craft: /\b(game design|video game|writer|author|novelist|filmmaker|director|musician|composer|song|rock music|cinema|architect|artist|originality|world-building|gliding|planning|jason fried|jon batiste|alain de botton|pierce brown|rick rubin|tetragrammaton)\b/i,
 };
@@ -73,10 +81,18 @@ async function fetchYouTubeOutliers(channelId) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 9000);
   try {
-    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
+    // Prefer YouTube's official UULF long-form-only playlist RSS so Shorts never skew medians
+    const uulfUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=UULF${channelId.slice(2)}`;
+    let res = await fetch(uulfUrl, {
       signal: controller.signal,
       headers: { 'User-Agent': 'PodcastScout/1.0' },
     });
+    if (!res.ok) {
+      res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, {
+        signal: controller.signal,
+        headers: { 'User-Agent': 'PodcastScout/1.0' },
+      });
+    }
     if (!res.ok) return [];
     const xml = await res.text();
     const entries = [];
@@ -84,12 +100,15 @@ async function fetchYouTubeOutliers(channelId) {
     let m;
     while ((m = entryRe.exec(xml)) !== null) {
       const block = m[1];
+      const href = (block.match(/<link[^>]+rel=["']alternate["'][^>]+href=["']([^"']+)["']/i)?.[1] || '').trim();
+      if (href.includes('/shorts/')) continue; // skip Shorts so they never skew long-form median views
       const title = decodeXmlEntities((block.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '').trim());
       const videoId = (block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/i)?.[1] || '').trim();
       const views = Number(block.match(/views="(\d+)"/i)?.[1] || 0);
       const published = (block.match(/<published>([^<]+)<\/published>/i)?.[1] || '').trim();
+      const publishedMs = published ? Date.parse(published) : NaN;
       if (title && views > 0) {
-        entries.push({ title, videoId, views, published, tokens: new Set(cleanTokens(title)) });
+        entries.push({ title, videoId, views, published, publishedMs, tokens: new Set(cleanTokens(title)) });
       }
     }
     const med = median(entries.map((e) => e.views));
@@ -218,6 +237,7 @@ const CURATED_STANDOUTS = [
     showTitle: 'Making Sense with Sam Harris',
     title: '#483: The Knots We Tie Ourselves Into (with Alain de Botton)',
     lane: 'craft',
+    outside: true,
     badge: 'Word-of-Mouth Rave',
     why: 'Philosopher and writer Alain de Botton looking at modern secular life from a totally different angle: why beauty, architecture, and ritual matter to existence.',
     durationMin: 74,
@@ -250,6 +270,7 @@ const CURATED_STANDOUTS = [
     showTitle: 'Radiolab',
     title: '2026 Ambies Winner: Best Science & Knowledge Podcast',
     lane: 'frontier',
+    outside: true,
     badge: '2026 Ambies Winner',
     why: 'Won the 2026 Ambies award for Best Science & Knowledge. Mind-bending audio explorations of perception, biology, and how reality actually works.',
     durationMin: 48,
@@ -266,6 +287,7 @@ const CURATED_STANDOUTS = [
     showTitle: 'Overheard at National Geographic',
     title: '2025 Ambies Winner: Best Science, Knowledge & Discovery',
     lane: 'stories',
+    outside: true,
     badge: '2025 Ambies Winner',
     why: 'Short dispatches from explorers and scientists at the edge of human discovery. Zero fluff, pure awe.',
     durationMin: 28,
@@ -282,6 +304,7 @@ const CURATED_STANDOUTS = [
     showTitle: 'Modern Wisdom',
     title: '#909: The Secret Habits Of Supercommunicators (Charles Duhigg)',
     lane: 'connect',
+    outside: true,
     badge: 'Connect & Communicate',
     why: 'Author of Supercommunicators breaks down the 3 hidden conversation modes (Practical, Emotional, Social) and why matching mode unlocks instant trust.',
     durationMin: 73,
@@ -289,7 +312,6 @@ const CURATED_STANDOUTS = [
     source: 'connect',
     score: 97,
     youtubeUrl: 'https://www.youtube.com/watch?v=lg48Bi9DA54',
-    bangCardUrl: 'https://kyle-universe.netlify.app',
     pocketCastsUrl: 'https://pca.st/episode/e0c6c318-534a-4862-bcbe-880db8c11690',
     pocketCastsScope: 'episode',
     pocketCastsQuery: 'Modern Wisdom Charles Duhigg Supercommunicators 909',
@@ -317,6 +339,7 @@ const CURATED_STANDOUTS = [
     showTitle: 'A Bit of Optimism',
     title: 'The Real Reason We Put Off Hard Conversations (with Jefferson Fisher)',
     lane: 'connect',
+    outside: true,
     badge: 'Connect & Communicate',
     why: 'Trial lawyer Jefferson Fisher shares plain-English tools for staying calm, framing tough conversations cleanly, and speaking with quiet confidence.',
     durationMin: 55,
@@ -371,34 +394,56 @@ async function run() {
     const pcInfo = pcByShow.get(show.id) || { pcUuid: show.pcUuid || '', episodes: [] };
     console.log(`  [ok] ${show.title}: ${res.episodes.length} eps, ${ytVids.length} YT, ${pcInfo.episodes.length} PC`);
 
+    const usedYtIds = new Set();
     for (const ep of res.episodes) {
       const blob = `${ep.title} ${ep.description || ''}`;
       if (BLOCK_RE.test(blob)) continue;
 
-      const isConnectFeed = show.id === 'jefferson-fisher';
+      const isConnectFeed = ['jefferson-fisher', 'art-of-accomplishment', 'esther-perel'].includes(show.id);
       const isConnectMatch = isConnectFeed || LANE_PATTERNS.connect.test(blob);
       if (show.connectOnly && !isConnectMatch) continue;
 
       const minDurSec = isConnectMatch ? 600 : 1500;
       if (ep.durationSec && ep.durationSec < minDurSec) continue; // skip <10m connect / <25m others
 
-      const ageDays = ep.pubDate ? (now - Date.parse(ep.pubDate)) / DAY_MS : 999;
-      const isRareDropShow = ['hardcore-history', 'fall-civ', '500-songs', 'tetragrammaton', 'game-designer'].includes(show.id);
-      if (ageDays > 120 && !isRareDropShow) continue;
+      const epTime = ep.pubDate ? Date.parse(ep.pubDate) : NaN;
+      const ageDays = Number.isFinite(epTime) ? (now - epTime) / DAY_MS : 999;
+      const isRareDropShow = [
+        'hardcore-history', 'fall-civ', '500-songs', 'tetragrammaton',
+        'game-designer', 'acquired', 'dwarkesh', 'darknet-diaries',
+      ].includes(show.id);
 
       const epTokens = cleanTokens(ep.title);
       let matchedYt = null;
       let bestOverlap = 0;
+      let bestDateDiff = Infinity;
       for (const v of ytVids) {
+        if (usedYtIds.has(v.videoId)) continue;
         let overlap = 0;
         for (const t of epTokens) if (v.tokens.has(t)) overlap++;
-        if (overlap >= 2 && overlap > bestOverlap) {
+        const dateDiff = Number.isFinite(epTime) && Number.isFinite(v.publishedMs) ? Math.abs(epTime - v.publishedMs) : Infinity;
+        const near5d = dateDiff <= 5 * DAY_MS;
+        const qualifies = overlap >= 2 || (overlap >= 1 && near5d);
+        if (!qualifies) continue;
+        if (overlap > bestOverlap || (overlap === bestOverlap && dateDiff < bestDateDiff)) {
           bestOverlap = overlap;
+          bestDateDiff = dateDiff;
           matchedYt = v;
         }
       }
+      // Unique 48-hour date fallback for heavily A/B-tested YouTube titles
+      if (!matchedYt && Number.isFinite(epTime)) {
+        const close = ytVids
+          .filter((v) => !usedYtIds.has(v.videoId) && Number.isFinite(v.publishedMs) && Math.abs(epTime - v.publishedMs) <= 48 * 3600 * 1000)
+          .sort((a, b) => Math.abs(epTime - a.publishedMs) - Math.abs(epTime - b.publishedMs));
+        if (close.length === 1) matchedYt = close[0];
+      }
+      if (matchedYt) usedYtIds.add(matchedYt.videoId);
 
-      const isOutlier = Boolean(matchedYt && matchedYt.multiplier >= 2.2);
+      const isOutlier = Boolean(matchedYt && matchedYt.multiplier >= 1.7 && matchedYt.views >= 15000);
+      if (ageDays > 180 && !isOutlier && !isRareDropShow) continue;
+      if (ageDays > 120 && !isOutlier && !isRareDropShow) continue;
+
       const isSpear = isConnectFeed || SPEAR_RE.test(blob) || isRareDropShow || Boolean(show.outside);
       if (!isOutlier && !isSpear) continue;
 
@@ -408,7 +453,7 @@ async function run() {
         lane === 'connect'
           ? 'Connect & Communicate'
           : show.outside
-            ? 'Outside Gem'
+            ? 'Outside Your Bubble'
             : isRareDropShow
               ? 'Master of Craft'
               : 'Tip of the Spear';
@@ -416,10 +461,13 @@ async function run() {
 
       if (isOutlier) {
         score += Math.min(24, Math.round(matchedYt.multiplier * 6));
-        badge = `${matchedYt.multiplier}x Outlier (${formatViews(matchedYt.views)} views)`;
+        badge = show.outside
+          ? `${matchedYt.multiplier}x Outlier · Outside Bubble`
+          : `${matchedYt.multiplier}x Outlier (${formatViews(matchedYt.views)} views)`;
         whyParts.push(`${matchedYt.multiplier}x this show's normal YouTube views (${formatViews(matchedYt.views)}).`);
       }
 
+      if (show.outside) score += 6;
       if (isConnectFeed || SPEAR_RE.test(blob)) score += 10;
       if (ageDays <= 14) score += 3;
       if (ep.durationSec && ep.durationSec >= 5400) score += 3;
@@ -434,15 +482,13 @@ async function run() {
           ? `https://pca.st/podcast/${pcInfo.pcUuid}`
           : '';
       const pocketCastsScope = matchedPc ? 'episode' : 'podcast';
-      const bangCardUrl = /(charles duhigg|supercommunicators?|chase hughes)/i.test(blob)
-        ? 'https://kyle-universe.netlify.app'
-        : '';
 
       picks.push({
         id: ep.id,
         showTitle: show.title,
         title: ep.title,
         lane,
+        outside: Boolean(show.outside),
         badge,
         why: why.trim(),
         durationMin: ep.durationSec ? Math.round(ep.durationSec / 60) : null,
@@ -451,7 +497,6 @@ async function run() {
         score: Math.min(99, Math.round(score)),
         audioUrl: ep.audioUrl || '',
         youtubeUrl: matchedYt ? `https://www.youtube.com/watch?v=${matchedYt.videoId}` : '',
-        ...(bangCardUrl ? { bangCardUrl } : {}),
         pocketCastsUrl,
         pocketCastsScope,
         pocketCastsQuery: `${show.title} ${ep.title.slice(0, 45)}`,
@@ -460,21 +505,24 @@ async function run() {
     }
   }
 
-  // Cap at max 2 episodes per show (1 for high-cadence shows) so one show never crowds out other singular minds
+  // Cap everyday OPML shows at 1 slot (outside shows at 2 unless overridden) so new minds dominate
   const perShowCap = new Map();
   for (const s of CORE_FEEDS) {
-    if (s.maxPerShow) perShowCap.set(s.title, s.maxPerShow);
+    perShowCap.set(s.title, s.maxPerShow ?? (s.outside ? 2 : 1));
   }
   picks.sort((a, b) => b.score - a.score);
   const diverse = [];
   const perShow = new Map();
+  const seenUrls = new Set();
   for (const p of picks) {
+    if (p.pocketCastsUrl && seenUrls.has(p.pocketCastsUrl)) continue;
     const c = perShow.get(p.showTitle) || 0;
-    const maxForShow = perShowCap.get(p.showTitle) ?? 2;
+    const maxForShow = perShowCap.get(p.showTitle) ?? (p.outside ? 2 : 1);
     if (c >= maxForShow) continue;
     perShow.set(p.showTitle, c + 1);
+    if (p.pocketCastsUrl) seenUrls.add(p.pocketCastsUrl);
     diverse.push(p);
-    if (diverse.length >= 18) break;
+    if (diverse.length >= 24) break;
   }
 
   const payload = {
