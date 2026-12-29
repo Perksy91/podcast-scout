@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-29T11:54:02.460Z",
+  "asOf": "2026-12-29T12:24:08.873Z",
   "totalPicks": 18,
   "picks": [
     {
@@ -47,13 +47,14 @@
       "why": "Author of Supercommunicators breaks down the 3 hidden conversation modes (Practical, Emotional, Social) and why matching mode unlocks instant trust.",
       "durationMin": 73,
       "pubDate": "2025-03-01T12:00:00.000Z",
-      "source": "buzz",
+      "source": "connect",
       "score": 97,
       "youtubeUrl": "https://www.youtube.com/watch?v=lg48Bi9DA54",
+      "bangCardUrl": "https://kyle-universe.netlify.app",
       "pocketCastsUrl": "https://pca.st/episode/e0c6c318-534a-4862-bcbe-880db8c11690",
       "pocketCastsScope": "episode",
       "pocketCastsQuery": "Modern Wisdom Charles Duhigg Supercommunicators 909",
-      "image": ""
+      "image": "https://megaphone-images.spotifycdn.com/podcasts/a62f84c0-f8b6-11ed-a4fc-fb9e7841d45b/image/76ed638554a4be965517200d1cd5f30d.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
     },
     {
       "id": "curated-sam-alain",
@@ -80,13 +81,13 @@
       "why": "Former FBI lead hostage negotiator teaches tactical empathy, labeling emotions, and calibrated questions that make people feel deeply heard while solving the problem with you.",
       "durationMin": 64,
       "pubDate": "2022-05-30T12:00:00.000Z",
-      "source": "buzz",
+      "source": "connect",
       "score": 96,
       "youtubeUrl": "https://www.youtube.com/watch?v=8bUGVETockI",
       "pocketCastsUrl": "https://pca.st/episode/b8f0ac2d-8a86-455b-97d6-757a0c38cb54",
       "pocketCastsScope": "episode",
       "pocketCastsQuery": "Diary of a CEO Chris Voss Hostage Negotiator",
-      "image": ""
+      "image": "https://assets.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/podcasts/xmsftuzjjykcmqwolaqn6mdn/cs9v0tiwz4lv6yfo3vt6q6dx.png"
     },
     {
       "id": "curated-ferriss-batiste",
@@ -113,13 +114,13 @@
       "why": "Trial lawyer Jefferson Fisher shares plain-English tools for staying calm, framing tough conversations cleanly, and speaking with quiet confidence.",
       "durationMin": 55,
       "pubDate": "2026-11-24T12:00:00.000Z",
-      "source": "buzz",
+      "source": "connect",
       "score": 95,
       "youtubeUrl": "",
       "pocketCastsUrl": "https://pca.st/episode/9bec2fc1-82a3-47ba-85cf-bc8d4afaec5b",
       "pocketCastsScope": "episode",
       "pocketCastsQuery": "A Bit of Optimism Jefferson Fisher Hard Conversations",
-      "image": ""
+      "image": "https://assets.flightcast.com/workspaces/gxavkp4kbsom11bp1pra70vk/podcasts/mbqbwjr8ssv2vt5jgwcv3w20/bgdd7jlmzziaa8gcye63086m.jpg"
     },
     {
       "id": "curated-doac-vanessa-van-edwards",
@@ -130,13 +131,13 @@
       "why": "Behavioral investigator breaks down the exact warmth and competence cues that make people instantly comfortable and drawn to you in live rooms.",
       "durationMin": 147,
       "pubDate": "2026-09-10T12:00:00.000Z",
-      "source": "buzz",
+      "source": "connect",
       "score": 94,
       "youtubeUrl": "https://www.youtube.com/watch?v=VHUrdELKjDw",
       "pocketCastsUrl": "https://pca.st/episode/9759315e-1a5e-47b9-8f33-ab3b2242ca24",
       "pocketCastsScope": "episode",
       "pocketCastsQuery": "Diary of a CEO Vanessa Van Edwards Conversation Habit",
-      "image": ""
+      "image": "https://assets.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/podcasts/xmsftuzjjykcmqwolaqn6mdn/cs9v0tiwz4lv6yfo3vt6q6dx.png"
     },
     {
       "id": "bd4575eb6acf5a",
@@ -147,7 +148,7 @@
       "why": "Robert Greene is a bestselling author known for exploring power, strategy, psychology, and human behavior. His breakthrough book, The 48 Laws of Power, published in 1998,",
       "durationMin": 93,
       "pubDate": "2026-12-23T08:00:00.000Z",
-      "source": "favorite",
+      "source": "connect",
       "score": 94,
       "audioUrl": "https://traffic.megaphone.fm/NTOMT6706229850.mp3",
       "youtubeUrl": "",
@@ -227,6 +228,24 @@
       "image": "https://static.libsyn.com/p/assets/e/0/c/4/e0c420a7f51bc182d959afa2a1bf1c87/dchha73_Mania_for_Subjugation_III.jpg"
     },
     {
+      "id": "1099848cd8a234",
+      "showTitle": "The Jefferson Fisher Podcast",
+      "title": "Why They Keep Bringing Up the Past (And What to Say)",
+      "lane": "connect",
+      "badge": "Connect & Communicate",
+      "why": "In this episode, I answer your messages about the hard moments with the people closest to you. \"So you think just saying sorry makes everything better now?\" \"I'm still li",
+      "durationMin": 37,
+      "pubDate": "2026-12-29T09:00:00.000Z",
+      "source": "connect",
+      "score": 91,
+      "audioUrl": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/traffic.megaphone.fm/CIVILITYMEDIALLC5032510352.mp3",
+      "youtubeUrl": "",
+      "pocketCastsUrl": "https://pca.st/episode/199b98d7-db0d-4f4f-a419-94c18f796aef",
+      "pocketCastsScope": "episode",
+      "pocketCastsQuery": "The Jefferson Fisher Podcast Why They Keep Bringing Up the Past (And What ",
+      "image": "https://megaphone-images.spotifycdn.com/podcasts/c3300d22-0309-11f2-990a-8bc9f977f021/image/d885ada829402980950daafdada88f32.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
+    },
+    {
       "id": "30bc07d5c3011c",
       "showTitle": "Moonshots with Peter Diamandis",
       "title": "2027 Predictions: AI Cracks Physics, Quantum Computing Is Cooked, and Bitcoin Hits $200K | EP #323",
@@ -295,24 +314,6 @@
       "pocketCastsScope": "episode",
       "pocketCastsQuery": "The Rich Roll Podcast The Best Episodes of 2026: Part 1",
       "image": "https://megaphone-images.spotifycdn.com/podcasts/590cd508-f7ef-11f1-b774-0706a6c7e26e/image/8b9cdaaeae0a0d7691dcd6ffe1f23b7f.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
-    },
-    {
-      "id": "e47433624b6d46",
-      "showTitle": "The Knowledge Project",
-      "title": "Year In Review: The Knowledge Project",
-      "lane": "craft",
-      "badge": "Outside Gem",
-      "why": "For our last episode of the year, we're revisiting the best advice and lessons from 2026 to guide your thinking in the new year.In this episode you’ll learn how to:&nbsp;",
-      "durationMin": 82,
-      "pubDate": "2026-12-22T11:00:00.000Z",
-      "source": "favorite",
-      "score": 87,
-      "audioUrl": "https://pdst.fm/e/traffic.megaphone.fm/FSMI7639454155.mp3",
-      "youtubeUrl": "",
-      "pocketCastsUrl": "https://pca.st/episode/5c3c40ac-0af3-4cc1-b78d-b60082b3f59a",
-      "pocketCastsScope": "episode",
-      "pocketCastsQuery": "The Knowledge Project Year In Review: The Knowledge Project",
-      "image": "https://megaphone-images.spotifycdn.com/podcasts/a3e41c6a-fb07-11f1-8475-57c70a3d6ea4/image/67f88df4e33bc8c148dbbe688dba2b01.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
     }
   ]
 }

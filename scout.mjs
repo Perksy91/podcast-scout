@@ -27,6 +27,10 @@ const CORE_FEEDS = [
   { id: 'founders', title: 'Founders', weight: 24, outside: true, feedUrl: 'https://feeds.megaphone.fm/DSLLC6297708582', pcUuid: 'ae4a9160-7d9b-0134-9030-3327a14bcdba' },
   { id: 'knowledge-project', title: 'The Knowledge Project', weight: 22, outside: true, feedUrl: 'https://feeds.megaphone.fm/FSMI7575968096', pcUuid: '693ab9f0-d0f0-0132-0356-059c869cc4eb' },
   { id: 'mindscape', title: "Sean Carroll's Mindscape", weight: 24, outside: true, feedUrl: 'https://rss.libsyn.com/shows/604590/destinations/5264190.xml', pcUuid: 'effb1f10-6067-0136-4e65-69745d675bc7' },
+  // Communication & connection feeds (strictly filtered to luminaries / Connect lane)
+  { id: 'a-bit-of-optimism', title: 'A Bit of Optimism', weight: 22, connectOnly: true, feedUrl: 'https://rss2.flightcast.com/mbqbwjr8ssv2vt5jgwcv3w20.xml', pcUuid: 'f384cdb0-81cb-0138-ee1c-0acc26574db2' },
+  { id: 'jefferson-fisher', title: 'The Jefferson Fisher Podcast', weight: 26, connectOnly: true, maxPerShow: 1, feedUrl: 'https://feeds.megaphone.fm/jeffersonfisher', pcUuid: '059e2aa0-1845-013d-5dec-0acc26574db2' },
+  { id: 'modern-wisdom', title: 'Modern Wisdom', weight: 20, connectOnly: true, feedUrl: 'https://feeds.megaphone.fm/modernwisdom', pcUuid: '98d691a0-f31c-0135-c25e-7d73a919276a' },
 ];
 
 // Hard blocklist: NO generic self-help/habits/optimization, NO doomer clickbait, NO ancient-world Rogan,
@@ -282,13 +286,14 @@ const CURATED_STANDOUTS = [
     why: 'Author of Supercommunicators breaks down the 3 hidden conversation modes (Practical, Emotional, Social) and why matching mode unlocks instant trust.',
     durationMin: 73,
     pubDate: '2025-03-01T12:00:00.000Z',
-    source: 'buzz',
+    source: 'connect',
     score: 97,
     youtubeUrl: 'https://www.youtube.com/watch?v=lg48Bi9DA54',
+    bangCardUrl: 'https://kyle-universe.netlify.app',
     pocketCastsUrl: 'https://pca.st/episode/e0c6c318-534a-4862-bcbe-880db8c11690',
     pocketCastsScope: 'episode',
     pocketCastsQuery: 'Modern Wisdom Charles Duhigg Supercommunicators 909',
-    image: '',
+    image: 'https://megaphone-images.spotifycdn.com/podcasts/a62f84c0-f8b6-11ed-a4fc-fb9e7841d45b/image/76ed638554a4be965517200d1cd5f30d.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress',
   },
   {
     id: 'curated-doac-chris-voss',
@@ -299,13 +304,13 @@ const CURATED_STANDOUTS = [
     why: 'Former FBI lead hostage negotiator teaches tactical empathy, labeling emotions, and calibrated questions that make people feel deeply heard while solving the problem with you.',
     durationMin: 64,
     pubDate: '2022-05-30T12:00:00.000Z',
-    source: 'buzz',
+    source: 'connect',
     score: 96,
     youtubeUrl: 'https://www.youtube.com/watch?v=8bUGVETockI',
     pocketCastsUrl: 'https://pca.st/episode/b8f0ac2d-8a86-455b-97d6-757a0c38cb54',
     pocketCastsScope: 'episode',
     pocketCastsQuery: 'Diary of a CEO Chris Voss Hostage Negotiator',
-    image: '',
+    image: 'https://assets.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/podcasts/xmsftuzjjykcmqwolaqn6mdn/cs9v0tiwz4lv6yfo3vt6q6dx.png',
   },
   {
     id: 'curated-optimism-jefferson-fisher',
@@ -316,13 +321,13 @@ const CURATED_STANDOUTS = [
     why: 'Trial lawyer Jefferson Fisher shares plain-English tools for staying calm, framing tough conversations cleanly, and speaking with quiet confidence.',
     durationMin: 55,
     pubDate: '2026-11-24T12:00:00.000Z',
-    source: 'buzz',
+    source: 'connect',
     score: 95,
     youtubeUrl: '',
     pocketCastsUrl: 'https://pca.st/episode/9bec2fc1-82a3-47ba-85cf-bc8d4afaec5b',
     pocketCastsScope: 'episode',
     pocketCastsQuery: 'A Bit of Optimism Jefferson Fisher Hard Conversations',
-    image: '',
+    image: 'https://assets.flightcast.com/workspaces/gxavkp4kbsom11bp1pra70vk/podcasts/mbqbwjr8ssv2vt5jgwcv3w20/bgdd7jlmzziaa8gcye63086m.jpg',
   },
   {
     id: 'curated-doac-vanessa-van-edwards',
@@ -333,13 +338,13 @@ const CURATED_STANDOUTS = [
     why: 'Behavioral investigator breaks down the exact warmth and competence cues that make people instantly comfortable and drawn to you in live rooms.',
     durationMin: 147,
     pubDate: '2026-09-10T12:00:00.000Z',
-    source: 'buzz',
+    source: 'connect',
     score: 94,
     youtubeUrl: 'https://www.youtube.com/watch?v=VHUrdELKjDw',
     pocketCastsUrl: 'https://pca.st/episode/9759315e-1a5e-47b9-8f33-ab3b2242ca24',
     pocketCastsScope: 'episode',
     pocketCastsQuery: 'Diary of a CEO Vanessa Van Edwards Conversation Habit',
-    image: '',
+    image: 'https://assets.flightcast.com/workspaces/edpmsc3wdznn1aa2txug5e3p/podcasts/xmsftuzjjykcmqwolaqn6mdn/cs9v0tiwz4lv6yfo3vt6q6dx.png',
   },
 ];
 
@@ -369,7 +374,13 @@ async function run() {
     for (const ep of res.episodes) {
       const blob = `${ep.title} ${ep.description || ''}`;
       if (BLOCK_RE.test(blob)) continue;
-      if (ep.durationSec && ep.durationSec < 1500) continue; // skip <25m clips
+
+      const isConnectFeed = show.id === 'jefferson-fisher';
+      const isConnectMatch = isConnectFeed || LANE_PATTERNS.connect.test(blob);
+      if (show.connectOnly && !isConnectMatch) continue;
+
+      const minDurSec = isConnectMatch ? 600 : 1500;
+      if (ep.durationSec && ep.durationSec < minDurSec) continue; // skip <10m connect / <25m others
 
       const ageDays = ep.pubDate ? (now - Date.parse(ep.pubDate)) / DAY_MS : 999;
       const isRareDropShow = ['hardcore-history', 'fall-civ', '500-songs', 'tetragrammaton', 'game-designer'].includes(show.id);
@@ -388,10 +399,10 @@ async function run() {
       }
 
       const isOutlier = Boolean(matchedYt && matchedYt.multiplier >= 2.2);
-      const isSpear = SPEAR_RE.test(blob) || isRareDropShow || Boolean(show.outside);
+      const isSpear = isConnectFeed || SPEAR_RE.test(blob) || isRareDropShow || Boolean(show.outside);
       if (!isOutlier && !isSpear) continue;
 
-      const lane = classifyLane(blob);
+      const lane = isConnectFeed ? 'connect' : classifyLane(blob);
       let score = 52 + show.weight;
       let badge =
         lane === 'connect'
@@ -409,7 +420,7 @@ async function run() {
         whyParts.push(`${matchedYt.multiplier}x this show's normal YouTube views (${formatViews(matchedYt.views)}).`);
       }
 
-      if (SPEAR_RE.test(blob)) score += 10;
+      if (isConnectFeed || SPEAR_RE.test(blob)) score += 10;
       if (ageDays <= 14) score += 3;
       if (ep.durationSec && ep.durationSec >= 5400) score += 3;
 
@@ -423,6 +434,9 @@ async function run() {
           ? `https://pca.st/podcast/${pcInfo.pcUuid}`
           : '';
       const pocketCastsScope = matchedPc ? 'episode' : 'podcast';
+      const bangCardUrl = /(charles duhigg|supercommunicators?|chase hughes)/i.test(blob)
+        ? 'https://kyle-universe.netlify.app'
+        : '';
 
       picks.push({
         id: ep.id,
@@ -433,10 +447,11 @@ async function run() {
         why: why.trim(),
         durationMin: ep.durationSec ? Math.round(ep.durationSec / 60) : null,
         pubDate: ep.pubDate,
-        source: isOutlier ? 'outlier' : 'favorite',
+        source: isOutlier ? 'outlier' : lane === 'connect' ? 'connect' : 'favorite',
         score: Math.min(99, Math.round(score)),
         audioUrl: ep.audioUrl || '',
         youtubeUrl: matchedYt ? `https://www.youtube.com/watch?v=${matchedYt.videoId}` : '',
+        ...(bangCardUrl ? { bangCardUrl } : {}),
         pocketCastsUrl,
         pocketCastsScope,
         pocketCastsQuery: `${show.title} ${ep.title.slice(0, 45)}`,
@@ -445,13 +460,18 @@ async function run() {
     }
   }
 
-  // Cap at max 2 episodes per show so one show never crowds out other singular minds
+  // Cap at max 2 episodes per show (1 for high-cadence shows) so one show never crowds out other singular minds
+  const perShowCap = new Map();
+  for (const s of CORE_FEEDS) {
+    if (s.maxPerShow) perShowCap.set(s.title, s.maxPerShow);
+  }
   picks.sort((a, b) => b.score - a.score);
   const diverse = [];
   const perShow = new Map();
   for (const p of picks) {
     const c = perShow.get(p.showTitle) || 0;
-    if (c >= 2) continue;
+    const maxForShow = perShowCap.get(p.showTitle) ?? 2;
+    if (c >= maxForShow) continue;
     perShow.set(p.showTitle, c + 1);
     diverse.push(p);
     if (diverse.length >= 18) break;
