@@ -34,14 +34,16 @@ const CORE_FEEDS = [
 const BLOCK_RE = /\b(rewire your subconscious|small habits|how to be happy|morning routine|self-improvement|self-help|life coach|manifest|optimize your|productivity|how to get unstuck|dry january|plant-based nutrition|guide to|q&a with tim|essentials:|bitesize|most replayed moment|trailer|preview|bonus clip|world.{0,12}end|end of the world|collapse|meltdown|crash is coming|apocalypse|extinction|doomsday|ww3|world war|terrifying warning|deadly crisis|we are doomed|ancient (world|civilization|egypt|aliens|apocalypse)|atlantis|graham hancock|younger dryas|gobekli|pyramids? mystery|tyson fury|mma show|ufc|fight companion|boxing|gossip|feud|celebrity drama|ezra klein|new york times|the daily|deportations|schumer|democrats|republicans|trump vs|election|dating|love life|your 20s)\b/i;
 
 // Tip-of-the-spear signal: singular minds, creators, breakthroughs, frontier science, wild real stories
-const SPEAR_RE = /\b(breakthrough|single-day treatment|eliminated my anxiety|superintelligence|post-encryption|quantum|physics|cosmos|consciousness|jhana|power of now|case against reality|psychedelic|ibogaine|game design|magic: the gathering|video game|novelist|author|writer|filmmaker|director|musician|composer|architect|artist|inventor|fighter jet|695 mph|civilization|subjugation|world-building|originality|eckhart tolle|henry shukman|alain de botton|jon batiste|kegan gill|jonathan downar|donald hoffman|ken burns|sebastian junger|rick rubin|craig mod|pierce brown|dave friedberg|dario amodei|jason fried)\b/i;
+const SPEAR_RE = /\b(breakthrough|single-day treatment|eliminated my anxiety|superintelligence|post-encryption|quantum|physics|cosmos|consciousness|jhana|power of now|case against reality|psychedelic|ibogaine|game design|magic: the gathering|video game|novelist|author|writer|filmmaker|director|musician|composer|architect|artist|inventor|fighter jet|695 mph|civilization|subjugation|world-building|originality|eckhart tolle|henry shukman|alain de botton|jon batiste|kegan gill|jonathan downar|donald hoffman|ken burns|sebastian junger|rick rubin|craig mod|pierce brown|dave friedberg|dario amodei|jason fried|charles duhigg|supercommunicators?|chris voss|tactical empathy|hostage negotiator|chase hughes|vanessa van edwards|jefferson fisher|terry real|arthur brooks|robert cialdini|esther perel|brene brown|hard conversations|social scripts|body language|human behavior)\b/i;
 
 const LANE_PATTERNS = {
+  connect: /\b(charles duhigg|supercommunicators?|chris voss|tactical empathy|hostage negotiator|chase hughes|vanessa van edwards|jefferson fisher|terry real|arthur brooks|robert cialdini|esther perel|brene brown|alain de botton|hard conversations|deep connection|relational|human behavior|persuasion|social scripts|body language|negotiation)\b/i,
   frontier: /\b(breakthrough|single-day treatment|quantum|physics|cosmos|consciousness|jhana|power of now|reality|psychedelic|ibogaine|superintelligence|post-encryption|neuroscience|brain|science|ai|encryption|uap|ufo|eckhart tolle|henry shukman|jonathan downar|dario amodei|dave friedberg)\b/i,
   craft: /\b(game design|video game|writer|author|novelist|filmmaker|director|musician|composer|song|rock music|cinema|architect|artist|originality|world-building|gliding|planning|jason fried|jon batiste|alain de botton|pierce brown|rick rubin|tetragrammaton)\b/i,
 };
 
 function classifyLane(text) {
+  if (LANE_PATTERNS.connect.test(text)) return 'connect';
   if (LANE_PATTERNS.craft.test(text)) return 'craft';
   if (LANE_PATTERNS.frontier.test(text)) return 'frontier';
   return 'stories';
@@ -271,6 +273,74 @@ const CURATED_STANDOUTS = [
     pocketCastsQuery: 'Overheard at National Geographic',
     image: '',
   },
+  {
+    id: 'curated-modernwisdom-duhigg',
+    showTitle: 'Modern Wisdom',
+    title: '#909: The Secret Habits Of Supercommunicators (Charles Duhigg)',
+    lane: 'connect',
+    badge: 'Connect & Communicate',
+    why: 'Author of Supercommunicators breaks down the 3 hidden conversation modes (Practical, Emotional, Social) and why matching mode unlocks instant trust.',
+    durationMin: 73,
+    pubDate: '2025-03-01T12:00:00.000Z',
+    source: 'buzz',
+    score: 97,
+    youtubeUrl: 'https://www.youtube.com/watch?v=lg48Bi9DA54',
+    pocketCastsUrl: 'https://pca.st/episode/e0c6c318-534a-4862-bcbe-880db8c11690',
+    pocketCastsScope: 'episode',
+    pocketCastsQuery: 'Modern Wisdom Charles Duhigg Supercommunicators 909',
+    image: '',
+  },
+  {
+    id: 'curated-doac-chris-voss',
+    showTitle: 'The Diary Of A CEO',
+    title: 'FBI Top Hostage Negotiator: The Art Of Negotiating To Get Whatever You Want (Chris Voss)',
+    lane: 'connect',
+    badge: 'Connect & Communicate',
+    why: 'Former FBI lead hostage negotiator teaches tactical empathy, labeling emotions, and calibrated questions that make people feel deeply heard while solving the problem with you.',
+    durationMin: 64,
+    pubDate: '2022-05-30T12:00:00.000Z',
+    source: 'buzz',
+    score: 96,
+    youtubeUrl: 'https://www.youtube.com/watch?v=8bUGVETockI',
+    pocketCastsUrl: 'https://pca.st/episode/b8f0ac2d-8a86-455b-97d6-757a0c38cb54',
+    pocketCastsScope: 'episode',
+    pocketCastsQuery: 'Diary of a CEO Chris Voss Hostage Negotiator',
+    image: '',
+  },
+  {
+    id: 'curated-optimism-jefferson-fisher',
+    showTitle: 'A Bit of Optimism',
+    title: 'The Real Reason We Put Off Hard Conversations (with Jefferson Fisher)',
+    lane: 'connect',
+    badge: 'Connect & Communicate',
+    why: 'Trial lawyer Jefferson Fisher shares plain-English tools for staying calm, framing tough conversations cleanly, and speaking with quiet confidence.',
+    durationMin: 55,
+    pubDate: '2026-11-24T12:00:00.000Z',
+    source: 'buzz',
+    score: 95,
+    youtubeUrl: '',
+    pocketCastsUrl: 'https://pca.st/episode/9bec2fc1-82a3-47ba-85cf-bc8d4afaec5b',
+    pocketCastsScope: 'episode',
+    pocketCastsQuery: 'A Bit of Optimism Jefferson Fisher Hard Conversations',
+    image: '',
+  },
+  {
+    id: 'curated-doac-vanessa-van-edwards',
+    showTitle: 'The Diary Of A CEO',
+    title: 'Vanessa Van Edwards: The Conversation Habit That Makes Smart People Unlikable',
+    lane: 'connect',
+    badge: 'Connect & Communicate',
+    why: 'Behavioral investigator breaks down the exact warmth and competence cues that make people instantly comfortable and drawn to you in live rooms.',
+    durationMin: 147,
+    pubDate: '2026-09-10T12:00:00.000Z',
+    source: 'buzz',
+    score: 94,
+    youtubeUrl: 'https://www.youtube.com/watch?v=VHUrdELKjDw',
+    pocketCastsUrl: 'https://pca.st/episode/9759315e-1a5e-47b9-8f33-ab3b2242ca24',
+    pocketCastsScope: 'episode',
+    pocketCastsQuery: 'Diary of a CEO Vanessa Van Edwards Conversation Habit',
+    image: '',
+  },
 ];
 
 async function run() {
@@ -323,7 +393,14 @@ async function run() {
 
       const lane = classifyLane(blob);
       let score = 52 + show.weight;
-      let badge = show.outside ? 'Outside Gem' : isRareDropShow ? 'Master of Craft' : 'Tip of the Spear';
+      let badge =
+        lane === 'connect'
+          ? 'Connect & Communicate'
+          : show.outside
+            ? 'Outside Gem'
+            : isRareDropShow
+              ? 'Master of Craft'
+              : 'Tip of the Spear';
       const whyParts = [];
 
       if (isOutlier) {
@@ -377,7 +454,7 @@ async function run() {
     if (c >= 2) continue;
     perShow.set(p.showTitle, c + 1);
     diverse.push(p);
-    if (diverse.length >= 15) break;
+    if (diverse.length >= 18) break;
   }
 
   const payload = {
