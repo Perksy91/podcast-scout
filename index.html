@@ -484,8 +484,8 @@
       <div class="filter-strip" id="libFilterStrip">
         <button class="chip active" data-lf="all">All</button>
         <button class="chip" data-lf="cards">Bang Cards</button>
+        <button class="chip" data-lf="unheard">Unheard</button>
         <button class="chip" data-lf="heard">Heard</button>
-        <button class="chip" data-lf="saved">Saved</button>
       </div>
       <div id="libCards"></div>
       <div class="backup-bar">
@@ -535,6 +535,7 @@
 
     const state = {
       picks: [],
+      vault: [],
       bangCards: [],
       asOf: null,
       tab: 'walk',
@@ -649,17 +650,22 @@
     }
 
     function allKnownEpisodes() {
-      const map = new Map();
-      for (const ep of Object.values(state.archive)) {
-        if (ep && ep.id) map.set(ep.id, ep);
-      }
-      for (const c of state.bangCards) {
-        if (c && c.id) map.set(c.id, { ...(map.get(c.id) || {}), ...c });
-      }
-      for (const p of state.picks) {
-        if (p && p.id) map.set(p.id, { ...(map.get(p.id) || {}), ...p });
-      }
-      return [...map.values()].map(enrichEpisode);
+      const byId = new Map();
+      const urlToId = new Map();
+      const merge = (ep) => {
+        if (!ep || (!ep.id && !ep.pocketCastsUrl)) return;
+        const existingId = (ep.pocketCastsUrl && urlToId.get(ep.pocketCastsUrl)) || (byId.has(ep.id) ? ep.id : null);
+        const key = existingId || ep.id;
+        const prev = byId.get(key) || {};
+        const merged = { ...prev, ...ep, id: prev.id || ep.id };
+        byId.set(key, merged);
+        if (merged.pocketCastsUrl) urlToId.set(merged.pocketCastsUrl, key);
+      };
+      for (const ep of Object.values(state.archive)) merge(ep);
+      for (const ep of state.vault) merge(ep);
+      for (const c of state.bangCards) merge(c);
+      for (const p of state.picks) merge(p);
+      return [...byId.values()].map(enrichEpisode);
     }
 
     function findEpisode(id) {
@@ -683,11 +689,9 @@
       return all.filter((ep) => {
         const inCards = isBangCard(ep) || hasNote(ep.id);
         const inHeard = state.heard.has(ep.id);
-        const inSaved = state.saved.has(ep.id);
         if (state.libFilter === 'cards' && !inCards) return false;
+        if (state.libFilter === 'unheard' && inHeard) return false;
         if (state.libFilter === 'heard' && !inHeard) return false;
-        if (state.libFilter === 'saved' && !inSaved) return false;
-        if (state.libFilter === 'all' && !(inCards || inHeard || inSaved)) return false;
         if (!q) return true;
         const hay = [
           ep.title, ep.showTitle, ep.why, ep.oneIdea, ep.experiment,
@@ -727,7 +731,7 @@
 
     function walkCandidates() {
       const now = Date.now();
-      const list = state.picks.map(enrichEpisode).filter((p) => {
+      const list = allKnownEpisodes().filter((p) => {
         if (state.heard.has(p.id)) return false;
         const snz = state.snoozed[p.id];
         if (typeof snz === 'number' && snz > now) return false;
@@ -777,7 +781,6 @@
     }
 
     function episodeCardMarkup(p, opts = {}) {
-      const isSaved = state.saved.has(p.id);
       const isHeard = state.heard.has(p.id);
       const hasCard = isBangCard(p);
       const open = opts.open;
@@ -812,7 +815,6 @@
           <div class="sub-row">
             ${opts.hero ? `<button class="btn btn-quiet" data-act="surprise" data-id="${esc(p.id)}">Surprise me</button>` : ''}
             <button class="btn btn-quiet" data-act="drawer" data-id="${esc(p.id)}">${drawerBtnText}</button>
-            <button class="btn btn-quiet ${isSaved ? 'saved' : ''}" data-act="save" data-id="${esc(p.id)}">${isSaved ? 'Saved' : 'Save'}</button>
             <button class="btn btn-quiet" data-act="heard" data-id="${esc(p.id)}">${isHeard ? 'Undo' : 'Heard'}</button>
           </div>
           ${open ? drawerMarkup(p) : ''}
@@ -821,8 +823,7 @@
     }
 
     function updateLibCount() {
-      const n = allKnownEpisodes().filter((ep) => isBangCard(ep) || hasNote(ep.id) || state.heard.has(ep.id) || state.saved.has(ep.id)).length;
-      $('libCount').textContent = n;
+      $('libCount').textContent = allKnownEpisodes().length;
     }
 
     function renderWalk() {
@@ -1123,10 +1124,12 @@
 
     Promise.all([
       fetch('./episodes.json', { cache: 'no-cache' }).then((r) => r.json()),
+      fetch('./vault.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { picks: [] })).catch(() => ({ picks: [] })),
       fetch('./bang-cards.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : { cards: [] })).catch(() => ({ cards: [] })),
     ])
-      .then(([epData, cardData]) => {
+      .then(([epData, vaultData, cardData]) => {
         state.picks = epData.picks || [];
+        state.vault = vaultData.picks || [];
         state.asOf = epData.asOf;
         state.bangCards = cardData.cards || [];
         // Upgrade/hydrate archived episodes with full Bang Card fields if matched exactly

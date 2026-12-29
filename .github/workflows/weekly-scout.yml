@@ -27,9 +27,9 @@ jobs:
         run: |
           git config user.name "podcast-scout-bot"
           git config user.email "podcast-scout-bot@users.noreply.github.com"
-          git add episodes.json
+          git add episodes.json vault.json
           if git diff --cached --quiet; then
-            echo "No changes to episodes.json"
+            echo "No changes to episodes.json or vault.json"
           else
             git commit -m "Weekly Podcast Scout refresh"
             git push

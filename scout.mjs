@@ -6,6 +6,7 @@ import { decodeXmlEntities } from './lib/opml.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = path.join(__dirname, 'episodes.json');
+const VAULT_FILE = path.join(__dirname, 'vault.json');
 
 // Shows split between Kyle's everyday OPML (capped at 1 slot) and outside-bubble discovery shows
 const CORE_FEEDS = [
@@ -457,13 +458,11 @@ async function run() {
       if (matchedYt) usedYtIds.add(matchedYt.videoId);
 
       const isOutlier = Boolean(matchedYt && matchedYt.multiplier >= 1.7 && matchedYt.views >= 15000);
-      if (ageDays > 180 && !isOutlier && !isRareDropShow) continue;
-
       const isSpear = isConnectFeed || SPEAR_RE.test(blob) || isRareDropShow || Boolean(show.outside);
       if (!isOutlier && !isSpear) continue;
 
       const lane = isConnectFeed ? 'connect' : classifyLane(blob);
-      // Continuous 40-98 score spread (eliminates flat 99 ties)
+      // Continuous 40-98 score spread ranked on quality & velocity (no age penalty)
       let score = 35 + show.weight;
       let badge =
         lane === 'connect'
@@ -485,10 +484,7 @@ async function run() {
 
       if (show.outside) score += 7;
       if (isConnectFeed || SPEAR_RE.test(blob)) score += 6;
-      if (ageDays <= 14) score += 4;
-      else if (ageDays <= 45) score += 2;
-      else if (ageDays > 240) score -= 12;
-      else if (ageDays > 120) score -= 6;
+      if (ageDays <= 30) score += 2; // tiny tiebreaker only; timeless quality stays ranked fairly
 
       score = Math.max(40, Math.min(98, Math.round(score)));
 
@@ -556,8 +552,9 @@ async function run() {
     }
   }
 
+  const nowIso = new Date().toISOString();
   const payload = {
-    asOf: new Date().toISOString(),
+    asOf: nowIso,
     totalPicks: diverse.length,
     picks: diverse,
   };
@@ -567,6 +564,44 @@ async function run() {
   for (const p of payload.picks) {
     console.log(`  [${p.score}] (${p.lane}) ${p.showTitle} | ${p.title} [${p.badge}]`);
   }
+
+  // Permanently merge every quality pick into vault.json (zero expiry, append-only)
+  let existingVault = { version: 1, updatedAt: nowIso, picks: [] };
+  if (fs.existsSync(VAULT_FILE)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(VAULT_FILE, 'utf8'));
+      if (Array.isArray(parsed?.picks)) existingVault = parsed;
+    } catch {
+      console.error('WARNING: Could not parse existing vault.json; refusing to overwrite.');
+      process.exit(1);
+    }
+  }
+  const vaultMap = new Map();
+  for (const item of existingVault.picks) {
+    const key = item.pocketCastsUrl || item.id;
+    if (key) vaultMap.set(key, item);
+  }
+  for (const item of diverse) {
+    const key = item.pocketCastsUrl || item.id;
+    if (!key) continue;
+    const prev = vaultMap.get(key);
+    vaultMap.set(key, {
+      ...prev,
+      ...item,
+      firstSeenAt: prev?.firstSeenAt || nowIso,
+    });
+  }
+  const vaultPicks = [...vaultMap.values()].sort(
+    (a, b) => (b.score || 0) - (a.score || 0) || (Date.parse(b.firstSeenAt || 0) || 0) - (Date.parse(a.firstSeenAt || 0) || 0)
+  );
+  const vaultPayload = {
+    version: 1,
+    updatedAt: nowIso,
+    totalPicks: vaultPicks.length,
+    picks: vaultPicks,
+  };
+  fs.writeFileSync(VAULT_FILE, JSON.stringify(vaultPayload, null, 2), 'utf8');
+  console.log(`Vault now holds ${vaultPicks.length} permanent quality picks`);
 }
 
 run();
